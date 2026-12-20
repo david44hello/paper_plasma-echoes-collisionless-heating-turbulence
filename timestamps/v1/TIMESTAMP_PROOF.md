@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-20 16:07:29 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `de3e1abe33ebe964ec254d1283f1856b05e27908c55c726d101350bdf0179681`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-20 16:07:27 UTC** (signed by DigiCert, serial `0xA518333450335156AD1AD085FFA374EF`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-20 16:07 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #980952 at 2026-12-20 16:21:22 UTC** (block hash `00000000000000000000c81276e5eadf28c3a0e06761091811f578b690acaba5`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -25,8 +25,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `de3e1abe33ebe964ec254d1283f1856b05e27908c55c726d101350bdf0179681`) at **`2026-12-20 16:07:27 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `plasma_echoes_collisionless_heating_turbulence_v1.pdf.tsr` certifies `plasma_echoes_collisionless_heating_turbulence_v1.pdf` (SHA-256 `bc31a654da26739bdece8af7073efef28fcfd2ff8c13d16769f32aedff7da772`) at **`2026-12-20 16:07:27 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `de3e1abe33ebe964ec254d1283f1856b05e27908c55c726d101350bdf0179681`) — **Pending Bitcoin confirmation — submitted 2026-12-20 16:07 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `plasma_echoes_collisionless_heating_turbulence_v1.pdf.ots` certifies `plasma_echoes_collisionless_heating_turbulence_v1.pdf` (SHA-256 `bc31a654da26739bdece8af7073efef28fcfd2ff8c13d16769f32aedff7da772`) — **Pending Bitcoin confirmation — submitted 2026-12-20 16:07 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `de3e1abe33ebe964ec254d1283f1856b05e27908c55c726d101350bdf0179681`) — **Confirmed in Bitcoin block #980952 at `2026-12-20 16:21:22 UTC`** (block `00000000000000000000c81276e5eadf28c3a0e06761091811f578b690acaba5`).
+- **OpenTimestamps (`.ots`):** `plasma_echoes_collisionless_heating_turbulence_v1.pdf.ots` certifies `plasma_echoes_collisionless_heating_turbulence_v1.pdf` (SHA-256 `bc31a654da26739bdece8af7073efef28fcfd2ff8c13d16769f32aedff7da772`) — **Confirmed in Bitcoin block #980952 at `2026-12-20 16:21:22 UTC`** (block `00000000000000000000c81276e5eadf28c3a0e06761091811f578b690acaba5`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25456574
