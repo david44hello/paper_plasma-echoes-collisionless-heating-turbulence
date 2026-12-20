@@ -1,0 +1,650 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem,graphicx,xcolor,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Plasma Echoes Suppress Collisionless Heating in Magnetized Turbulence},
+  pdfauthor={Dave Goel}
+}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\vth}{v_{\mathrm{th}}}
+\newcommand{\kpar}{k_{\parallel}}
+\newcommand{\ppar}{p_{\parallel}}
+\newcommand{\qpar}{q_{\parallel}}
+\newcommand{\kperp}{k_{\perp}}
+\newcommand{\bvec}[1]{\mathbf{#1}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title[Plasma Echoes in Magnetized Turbulence]{Plasma Echoes Suppress Collisionless Heating in Magnetized Turbulence}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82D10; Secondary 76F99, 82C40, 35Q83}
+\keywords{kinetic plasma turbulence, stochastic plasma echoes, Landau phase mixing, drift-kinetic hierarchy, Shapiro--Loginov closure, collisionless dissipation anomaly}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25456574}{First version: \detokenize{December 20, 2026}}.\footnotemark[1]\quad This version: \detokenize{December 20, 2026}.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+How weakly collisional magnetized plasmas dissipate turbulent free energy into ion versus electron heat as collisionality $\nu \to 0^+$ is governed by the competition between linear Landau phase mixing and nonlinear stochastic plasma echoes (anti-phase-mixing). Starting from the forced three-dimensional magnetized drift-kinetic $\bvec{E}\times\bvec{B}$ Fourier--Hermite hierarchy, we establish a unified analytical and numerical framework for echo-induced fluidization and the collisionless dissipation anomaly. First, building on the finite-order Hermite polarization decomposition of Schekochihin et al.\ (2016), we prove an explicit velocity-space Onsager roughness criterion: under bounded low-order free energy (including $\kpar=0$ modes) and vanishing upper-Hermite boundary flux, any uniform bound $\sum_{\bvec{k}}|\kpar|\langle|g_{m,\bvec{k}}|^2\rangle \le C m^{-\alpha}$ with $\alpha > 1/2$ as $\nu\to 0^+$ forbids anomalous velocity-space dissipation. Second, expressing parallel-sign-dependent $\bvec{E}\times\bvec{B}$ coupling via the Hermite parity operator $P=(-1)^m$ ($PS+SP=0$), we isolate the $\qpar=0$ flute-to-kinetic channel, prove via $L^2$-trace invariance a passive two-dimensional flute no-echo theorem for perpendicular-integrated Hermite covariances under flow-independent white-in-time forcing---separating perpendicular cascade drainage from genuine echo reflection---and establish a single-hop parallel-bandwidth barrier for $|\kpar| > K_{\parallel,\phi}$. Third, for an explicitly projected two-mode ($\pm k_0$) sign-flipping stochastic reduction with arbitrary correlation time $\tau_c$ and wave-sweeping frequency $\omega_p$, we derive and solve the closed finite-$\tau_c$ Shapiro--Loginov covariance equations alongside their Kraichnan ($\tau_c\to 0$) and frozen-eddy ($\tau_c\to\infty$) limits. At $\nu=0$ and positive uniform drainage $\gamma_\perp > 0$, we obtain the closed-form velocity-space Kraichnan covariance solution, proving a constant asymptotic reflection ratio $R_\infty = D_{\mathrm{flip}}/[\gamma_\perp + D_{\mathrm{flip}} + \sqrt{\gamma_\perp(\gamma_\perp + 2 D_{\mathrm{flip}})}]$, a stretched-exponential spectrum $E_m^{(0)} \sim \frac{Q_0}{2\omega_0}\sqrt{1+2D_{\mathrm{flip}}/\gamma_\perp}\,\ee^{\lambda^2/8}m^{-1/2}\exp(-\lambda\sqrt{m})$ with $\lambda = 2\sqrt{\gamma_\perp(\gamma_\perp + 2D_{\mathrm{flip}})}/\omega_0$, and---via uniform-in-$\nu$ stretched-exponential tail contraction---a Touchard-polynomial $O(\nu)$ collisional heating law for every positive integer $p$, with suppression ratio $(1+2D_{\mathrm{flip}}/\gamma_\perp)^{-1}$ for Lenard--Bernstein collisions ($p=1$) and an exact finite-sum ratio scaling as $a^{-1}$ as $a:=1+2D_{\mathrm{flip}}/\gamma_\perp\to\infty$ (and $a^{-p}$ in the intermediate weak-drainage window $\gamma_\perp \ll D_{\mathrm{flip}} \ll \omega_0^2/\gamma_\perp$). In the frozen limit, $PS+SP=0$ yields $(S+\ii\gamma_1 P)^2 = S^2-\gamma_1^2 I$; numerically, in the weak-drainage regime $\gamma_\perp \ll \gamma_1,\omega_0$, the reduced model exhibits a pronounced non-monotonic $\tau_c$ echo-resonance dip and operator-resolvent wave-sweeping detuning. Finally, we state a conditional free-energy partition identity linking echo reflection to ion--electron heating and confront the theory with 185 master-equation covariance records (183 distinct parameter tuples), 113 primary three-dimensional Fourier--Hermite simulations, and 30 independent Strang-splitting Crank--Nicolson CPU/GPU cross-checks.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_plasma-echoes-collisionless-heating-turbulence/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{\detokenize{2026-12-20, 16:06 UTC}} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly at \url{https://github.com/david44hello/paper_plasma-echoes-collisionless-heating-turbulence/tree/v1}
+\item \textbf{\detokenize{2026-12-20, 16:06 UTC}} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25456574}{doi:10.5281/zenodo.\detokenize{25456574}} --- latest version at \href{https://doi.org/10.5281/zenodo.25456573}{doi:10.5281/zenodo.\detokenize{25456573}}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+
+\section{Introduction}
+\label{sec:intro}
+
+In weakly collisional astrophysical and laboratory plasmas---such as the solar wind, black-hole accretion disks, the intracluster medium of galaxy clusters, and magnetic confinement fusion devices---Coulomb collision frequencies $\nu$ are many orders of magnitude smaller than macroscopic turbulent eddy-turnover and linear streaming frequencies. Determining whether turbulent free energy injected at fluid scales dissipates irreversibly into parallel velocity-space heat at an $O(1)$ collisionless rate as $\nu \to 0^+$, and how total heating is partitioned between ions ($Q_i$) and electrons ($Q_e$), remains a central problem in kinetic plasma physics~\cite{Schekochihin2016,Kawazura2019,Meyrand2019,Meyrand2021,Zhou2023,Adkins2025}.
+
+Two physical mechanisms compete directly in parallel velocity space. Linear Landau phase mixing cascades free energy to arbitrarily high Hermite order $m$, producing a constant-flux spectrum $E_m \sim m^{-1/2}$~\cite{Kanekar2015,ParkerDellar2015,Schekochihin2016} and an $O(1)$ velocity-space dissipation anomaly $\varepsilon_v^{(0)} = \lim_{\nu\to 0^+}\varepsilon_v > 0$, analogous to Onsager's zeroth law of fluid turbulence~\cite{Onsager1949,DrivasEyink2017,Eyink2018,Nastac2024,Nastac2025}. Conversely, in strongly nonlinear three-dimensional (3D) magnetized turbulence, Parker et al.~\cite{Parker2016}, Schekochihin et al.~\cite{Schekochihin2016}, and Meyrand et al.~\cite{Meyrand2019} showed that nonlinear \emph{stochastic plasma echoes} (anti-phase-mixing) reflect free energy from high $m$ back toward fluid scales, steepening the Hermite spectrum and ``fluidizing'' the plasma so that energy is diverted to smaller perpendicular scales instead of damping locally via parallel phase mixing.
+
+Foundational work by Schekochihin et al.~\cite{Schekochihin2016} (their \S\S3.1--3.4, Eqs.~(3.5), (3.8)--(3.9), and (3.22)--(3.23)) and Parker et al.~\cite{Parker2016} (their Eq.~(8)) introduced the adjacent-order forward/backward Hermite polarization components, established the exact finite-$m$ flux difference and spectral sum, and identified parallel-wavenumber sign reversal ($\kpar\qpar < 0$) as the nonlinear echo coupling channel. Subsequent solvable stochastic-advection models~\cite{AdkinsSchekochihin2018,Nastac2024} provided major analytical insight in the white-in-time ($\tau_c = 0$) limit, while recent gyrokinetic and kinetic-Alfv\'en-wave simulations~\cite{Zhou2023,Adkins2025} revealed that current sheets and strong cross-helicity imbalance can suppress echoes and preserve Landau heating.
+
+Building explicitly on these established foundations, four concrete analytical and computational gaps remain:
+\begin{enumerate}
+    \item \emph{Velocity-space Onsager roughness criterion:} While the finite-$m$ polarization flux sum~\cite{Schekochihin2016} bounds the net flux at fixed $m$ and Eyink~\cite{Eyink2018} formulated phase-space Besov regularity conditions for Vlasov--Maxwell--Landau cascades, an explicit sufficient roughness condition directly on the parallel-wavenumber-weighted Hermite spectrum guaranteeing $\varepsilon_v^{(0)} = 0$ as $\nu\to 0^+$ (with explicit low-order and upper-boundary hypotheses) has not been established.
+    \item \emph{Chiral parity structure, flute separation, and kinematic bandwidth barrier:} Expressing $\kpar$-sign-flipping coupling via the Hermite parity operator $P=(-1)^m$ satisfying $PS+SP=0$ cleanly isolates the $\qpar=0$ flute-to-kinetic channel, establishes an exact passive 2D flute Lagrangian pullback theorem separating non-echo perpendicular cascade drainage from true echo reflection, and yields a sharp single-hop parallel-bandwidth barrier for $|\kpar| > K_{\parallel,\phi}$.
+    \item \emph{Exact closed finite-$\tau_c$ stochastic-advection master equations and exact $\nu=0$ Kraichnan continuum solution:} Solvable stochastic-\emph{advection} Hermite models have remained limited to white-in-time ($\tau_c = 0$) random fields~\cite{AdkinsSchekochihin2018,Nastac2024} (distinct from linear kinetic Langevin turbulence with additive white-in-time forcing~\cite{Kanekar2015}). Here we derive and solve the exact closed Shapiro--Loginov covariance system for a projected $\pm k_0$ sign-flipping dichotomous-Markov advection model across all $\tau_c \in [0,\infty]$ and wave-sweeping frequencies $\omega_p$, obtain the \emph{exact closed-form $\nu=0$ continuum velocity-space solution} of its Kraichnan limit (yielding the exact asymptotic reflection $R_\infty$, exact large-$m$ spectrum, and exact Touchard-polynomial $O(\nu)$ heating suppression law), prove the frozen-eddy massive Dirac--Hermite square identity $(S+\ii\gamma_1 P)^2 = S^2-\gamma_1^2 I$, and map the weak-drainage non-monotonic $\tau_c$ echo-resonance dip and operator-resolvent wave-sweeping detuning.
+    \item \emph{Direct 3D multi-regime numerical and dual-integrator verification:} We confront these analytical laws with 113 primary double-precision 3D Fourier--Hermite IF-RK4 simulations across prescribed, self-consistent drift-kinetic, 3D reduced-MHD (RMHD) Els\"asser, and coupled two-species ion--electron regimes, corroborated by 30 independent Strang-splitting Crank--Nicolson CPU/GPU simulations and a complete companion code and data archive containing all simulation and verification source codes.
+\end{enumerate}
+
+The paper is organized as follows. Section~\ref{sec:governing} defines the exact 3D magnetized drift-kinetic hierarchy and free-energy budget (including the self-consistent $m=0,1$ boundary flux). Section~\ref{sec:theorems} establishes Theorems~\ref{thm:polarization}--\ref{thm:partition}. Section~\ref{sec:exact_theory_num} presents symbolic verification, the 185-case exact master-equation suite, and independent sparse-LU and Monte-Carlo SDE cross-checks. Section~\ref{sec:dns} specifies the complete governing equations and diagnostics for all 3D DNS suites (including RMHD and two-species runs) and presents both the 113-case primary IF-RK4 and 30-case independent Strang+CN verification results. Section~\ref{sec:discussion} discusses physical implications, scope, limitations, and open problems.
+
+\section{Governing Equations and Free-Energy Budget}
+\label{sec:governing}
+
+We consider a weakly collisional plasma species of mass $m_s$, charge $q_s$, equilibrium temperature $T_0$, and thermal speed $\vth = \sqrt{T_0/m_s}$ in a uniform guide magnetic field $\bvec{B}_0 = B_0\hat{\bvec{z}}$ on a triply periodic domain $\mathbb{T}^3 = [0, L_\perp]^2 \times [0, L_\parallel]$. Expanding the perturbed guiding-center distribution around a parallel Maxwellian $F_0(v_\parallel) = (2\pi\vth^2)^{-1/2}\exp(-v_\parallel^2/2\vth^2)$ in orthonormal probabilists' Hermite polynomials,
+\begin{equation}
+    h_m(u) = \frac{(-1)^m}{\sqrt{m!}}\,\ee^{u^2/2}\frac{\dd^m}{\dd u^m}\ee^{-u^2/2}, \qquad
+    \int_{-\infty}^{\infty}\frac{\dd u}{\sqrt{2\pi}}\,\ee^{-u^2/2}\,h_m(u)h_n(u) = \delta_{mn},
+    \label{eq:hermite_def}
+\end{equation}
+with $u = v_\parallel/\vth$ obeying $u h_m(u) = \sqrt{m+1}\,h_{m+1}(u) + \sqrt{m}\,h_{m-1}(u)$, we expand the distribution as $g(\bvec{x},v_\parallel,t) = F_0(v_\parallel)\sum_{m=0}^{\infty} g_m(\bvec{x},t)h_m(v_\parallel/\vth)$. (Using $\vth^{\mathrm{phys}}=\sqrt{2T_0/m_s}$ simply rescales $\sqrt{m}\mapsto\sqrt{m/2}$ throughout.)
+
+Using the Fourier convention $f(\bvec{x},t) = \sum_{\bvec{k}} f_{\bvec{k}}(t)\ee^{\ii\bvec{k}\cdot\bvec{x}}$ with $\bvec{k}=(\bvec{k}_\perp,\kpar)$, the forced, weakly collisional 3D magnetized drift-kinetic (and low-$\kperp\rho_i$ gyrokinetic) Fourier--Hermite hierarchy is~\cite{Schekochihin2016}
+\begin{multline}
+    \partial_t g_{m,\bvec{k}} + \mathcal{N}_{\bvec{k}}[\phi, g_m]
+    + \ii \kpar \vth \left(\sqrt{m+1}\,g_{m+1,\bvec{k}} + \sqrt{m}\,g_{m-1,\bvec{k}}\right)\\
+    = -\nu_m g_{m,\bvec{k}} - \mu_\perp \kperp^{2q} g_{m,\bvec{k}} + F_{m,\bvec{k}}
+      - \delta_{m,1}\,\ii \kpar \vth\,\tau_{\mathrm{eff}}(\bvec{k}_\perp) g_{0,\bvec{k}},
+    \label{eq:dk_hierarchy}
+\end{multline}
+where $g_{-1,\bvec{k}} \equiv 0$. For the incompressible $\bvec{E}\times\bvec{B}$ drift velocity $\bvec{u}_\perp = \hat{\bvec{z}}\times\nabla_\perp\phi = (-\partial_y\phi, \partial_x\phi)$ (in units $c/B_0 = 1$), the advective nonlinearity $(\bvec{u}_\perp\cdot\nabla_\perp g_m)_{\bvec{k}}$ takes the exact Fourier form
+\begin{equation}
+    \mathcal{N}_{\bvec{k}}[\phi, g_m] = \sum_{\bvec{p}+\bvec{q}=\bvec{k}} C_{\bvec{p},\bvec{q}}\,\phi_{\bvec{p}}\,g_{m,\bvec{q}},
+    \qquad C_{\bvec{p},\bvec{q}} := -\hat{\bvec{z}}\cdot(\bvec{p}_\perp \times \bvec{q}_\perp) = p_y q_x - p_x q_y,
+    \label{eq:poisson_bracket}
+\end{equation}
+with reality conditions $\phi_{-\bvec{p}} = \phi_{\bvec{p}}^*$ and $g_{m,-\bvec{q}} = g_{m,\bvec{q}}^*$. Velocity-space collisions are modeled by $\nu_m = \nu m^p$ ($p \in \mathbb{Z}_{>0}$; $p=1$ Lenard--Bernstein, $p \ge 2$ hypercollisions), using density-conserving collisions ($\nu_0 = 0, \nu_m = \nu m^p$ for all $m \ge 1$) in both the exact master equations of Section~\ref{sec:exact_theory_num} and the primary 3D IF-RK4 suites of Section~\ref{sec:primary_dns}, and density- and parallel-momentum-conserving collisions ($\nu_0 = \nu_1 = 0, \nu_m = \nu m^p$ for $m \ge 2$) in both the independent Strang+CN CPU and GPU solvers of Section~\ref{sec:indep_dns}. Perpendicular spatial dissipation is modeled by $\mu_\perp\kperp^{2q}$ ($q \ge 1$; or uniform scale-independent linear drainage $\gamma_\perp$ where noted). For stochastic white-in-time forcing $\langle F_{m,\bvec{k}}(t) F_{n,\bvec{k}'}^*(t')\rangle = 2 Q_{m,\bvec{k}}\delta_{mn}\delta_{\bvec{k}\bvec{k}'}\delta(t-t')$, the It\^o power injection into shell $m$ is $P_m = \sum_{\bvec{k}} Q_{m,\bvec{k}}$ (for deterministic forcing, $P_m = \RePart\sum_{\bvec{k}}\langle g_{m,\bvec{k}}^* F_{m,\bvec{k}}\rangle$). For passive drift-kinetics, $\tau_{\mathrm{eff}} = 0$ and $\phi$ is prescribed; for self-consistent 3D drift-kinetics with isothermal Boltzmann electrons, quasineutrality fixes $q_i\phi_{\bvec{k}}/T_{0i} = \tau_{\mathrm{eff}}(\bvec{k}_\perp)g_{0,\bvec{k}}$ with real, symmetric $\tau_{\mathrm{eff}}(\bvec{k}_\perp) > 0$.
+
+Because $\nabla_\perp\cdot\bvec{u}_\perp = 0$, the advection operator is strictly skew-Hermitian on every Hermite shell independently: $\RePart\sum_{\bvec{k}} g_{m,\bvec{k}}^* \mathcal{N}_{\bvec{k}}[\phi,g_m] \equiv 0$. Define the shell free energy $E_m := \frac{1}{2}\sum_{\bvec{k}}\langle|g_{m,\bvec{k}}|^2\rangle$, the mode-resolved Hermite flux $\Gamma_{m+1/2,\bvec{k}} := -\kpar\vth\sqrt{m+1}\,\ImPart\langle g_{m,\bvec{k}}^* g_{m+1,\bvec{k}}\rangle$, and the total shell flux and dissipation/injection rates
+\begin{align}
+    \Gamma_{m+1/2} &:= \sum_{\bvec{k}} \Gamma_{m+1/2,\bvec{k}}, \qquad
+    \varepsilon_{v,m} := \nu_m \sum_{\bvec{k}} \langle |g_{m,\bvec{k}}|^2\rangle, \label{eq:flux_def}\\
+    \varepsilon_{\perp,m} &:= \mu_\perp \sum_{\bvec{k}} \kperp^{2q}\langle |g_{m,\bvec{k}}|^2\rangle, \qquad
+    P_m := \RePart\sum_{\bvec{k}} \langle g_{m,\bvec{k}}^* F_{m,\bvec{k}}\rangle. \label{eq:diss_defs}
+\end{align}
+Multiplying~\eqref{eq:dk_hierarchy} by $g_{m,\bvec{k}}^*$, taking real parts, and summing over $\bvec{k}$ gives the exact shell-by-shell free-energy budget
+\begin{equation}
+    \frac{\dd E_m}{\dd t} + \Gamma_{m+1/2} - \Gamma_{m-1/2} = -\varepsilon_{v,m} - \varepsilon_{\perp,m} + P_m,
+    \label{eq:shell_budget}
+\end{equation}
+which holds for \textbf{all $m \ge 0$ when $\tau_{\mathrm{eff}} = 0$}, and for \textbf{all $m \ge 2$ when $\tau_{\mathrm{eff}} > 0$}. In the self-consistent case ($\tau_{\mathrm{eff}} > 0$), the field-response term in~\eqref{eq:dk_hierarchy} acts at $m=1$, modifying the $m=0$ and $m=1$ budgets via the weighted electrostatic energy $E_0^{\mathrm{sc}} := \frac{1}{2}\sum_{\bvec{k}}(1+\tau_{\mathrm{eff}}(\bvec{k}_\perp))\langle|g_{0,\bvec{k}}|^2\rangle$ (whose additional $\tau_{\mathrm{eff}}$-weighted nonlinear advection integral vanishes identically by quasineutrality $\tau_{\mathrm{eff}}(\bvec{k}_\perp)g_{0,\bvec{k}} \propto \phi_{\bvec{k}}$ and antisymmetry of $C_{\bvec{p},\bvec{q}}$), the coupled $m=0\to 1$ flux $\Gamma_{1/2}^{\mathrm{sc}} := \sum_{\bvec{k}}(1+\tau_{\mathrm{eff}}(\bvec{k}_\perp))\Gamma_{1/2,\bvec{k}}$, and weighted $m=0$ dissipation/injection:
+\begin{align}
+    \frac{\dd E_0^{\mathrm{sc}}}{\dd t} + \Gamma_{1/2}^{\mathrm{sc}} &= -\varepsilon_{v,0}^{\mathrm{sc}} - \varepsilon_{\perp,0}^{\mathrm{sc}} + P_0^{\mathrm{sc}}, \label{eq:m0_sc}\\
+    \frac{\dd E_1}{\dd t} + \Gamma_{3/2} - \Gamma_{1/2}^{\mathrm{sc}} &= -\varepsilon_{v,1} - \varepsilon_{\perp,1} + P_1, \label{eq:m1_sc}
+\end{align}
+leaving~\eqref{eq:shell_budget} and all tail flux identities starting above any $m \ge 1$ (summing $n \ge m+1 \ge 2$) completely unchanged.
+
+\section{Exact Analytical Results}
+\label{sec:theorems}
+
+\subsection{Finite-\texorpdfstring{$m$}{m} Polarization Flux Identity and Velocity-Space Onsager Criterion}
+
+Following Schekochihin et al.~\cite{Schekochihin2016} (\S\S3.1--3.4, Eqs.~(3.5), (3.22)--(3.23)), for every $\kpar \neq 0$ and every integer $m \ge 0$, define the unitary phase-rotated amplitude and adjacent-order forward ($+$) and backward ($-$) polarization components:
+\begin{equation}
+    \tilde{g}_{m,\bvec{k}} := \left(\ii\,\sgn(\kpar)\right)^m g_{m,\bvec{k}}, \qquad
+    \tilde{g}_{m+1/2,\bvec{k}}^{\pm} := \frac{\tilde{g}_{m,\bvec{k}} \pm \tilde{g}_{m+1,\bvec{k}}}{2}.
+    \label{eq:pol_def}
+\end{equation}
+
+\begin{theorem}[Polarization Flux Identities and Velocity-Space Onsager Roughness Criterion]
+\label{thm:polarization}
+For every finite integer $m \ge 0$, define the non-negative forward (phase-mixing) and backward (anti-phase-mixing) fluxes (summing over $\kpar \neq 0$, as $\kpar = 0$ modes carry zero parallel streaming flux):
+\begin{equation}
+    \Gamma_{m+1/2}^{\pm} := \sum_{\bvec{k}:\,\kpar\neq 0} |\kpar|\vth\sqrt{m+1}\,\langle |\tilde{g}_{m+1/2,\bvec{k}}^{\pm}|^2\rangle \ge 0.
+    \label{eq:pol_channels}
+\end{equation}
+Then:
+\begin{enumerate}
+    \item \textbf{(Finite-$m$ Polarization Split and Parallelogram Sum~\cite{Schekochihin2016})} For every integer $m \ge 0$, the parallelogram sum holds identically in $[0,\infty]$:
+    \begin{equation}
+        \Gamma_{m+1/2}^{+} + \Gamma_{m+1/2}^{-}
+        = \frac{1}{2}\vth\sqrt{m+1}\sum_{\bvec{k}} |\kpar|\left(\langle |g_{m,\bvec{k}}|^2\rangle + \langle |g_{m+1,\bvec{k}}|^2\rangle\right).
+        \label{eq:pol_sum}
+    \end{equation}
+    Whenever the adjacent-shell parallel-weighted variances are finite,
+    \begin{equation}
+        \sum_{\bvec{k}} |\kpar|\left(\langle |g_{m,\bvec{k}}|^2\rangle + \langle |g_{m+1,\bvec{k}}|^2\rangle\right) < \infty,
+        \label{eq:pol_finite_hyp}
+    \end{equation}
+    both polarization channels are finite ($\Gamma_{m+1/2}^{\pm} < \infty$) and their difference equals the exact signed Hermite flux:
+    \begin{equation}
+        \Gamma_{m+1/2} = \Gamma_{m+1/2}^{+} - \Gamma_{m+1/2}^{-}.
+        \label{eq:pol_split}
+    \end{equation}
+    \item \textbf{(Steady-State Tail Balance and Anomalous-Dissipation Identity)} Let $m_{\min} := 0$ if $\tau_{\mathrm{eff}}=0$ and $m_{\min} := 1$ if $\tau_{\mathrm{eff}} > 0$. In any statistically stationary solution of~\eqref{eq:dk_hierarchy} forced strictly at shells $n \le M_F$ ($F_{n,\bvec{k}}=0$ for all $n > M_F$) and satisfying the upper-Hermite boundary condition $\lim_{N\to\infty}\Gamma_{N+1/2} = 0$, every shell $m \ge \max(M_F, m_{\min})$ obeys the exact signed-flux balance
+    \begin{equation}
+        \varepsilon_{v,>m} + \varepsilon_{\perp,>m} = \Gamma_{m+1/2},
+        \label{eq:steady_identity}
+    \end{equation}
+    where $\varepsilon_{v,>m} := \sum_{n=m+1}^{\infty}\varepsilon_{v,n}$ and $\varepsilon_{\perp,>m} := \sum_{n=m+1}^{\infty}\varepsilon_{\perp,n}$. Whenever the channel-finiteness condition~\eqref{eq:pol_finite_hyp} also holds at shell $m$, we have $\varepsilon_{v,>m} + \varepsilon_{\perp,>m} = \Gamma_{m+1/2}^{+} - \Gamma_{m+1/2}^{-}$; if in addition $0 < \Gamma_{m+1/2}^{+} < \infty$, defining the echo-reflection ratio $R_{m+1/2} := \Gamma_{m+1/2}^{-}/\Gamma_{m+1/2}^{+} \in [0, 1]$ yields $\varepsilon_{v,>m} + \varepsilon_{\perp,>m} = \Gamma_{m+1/2}^{+}(1 - R_{m+1/2})$. Moreover, if the low-order free energy (including $\kpar=0$ modes) remains uniformly bounded as $\nu \to 0^+$, i.e.\ $\sup_{\nu>0}\sum_{n=0}^{m}\sum_{\bvec{k}}\langle|g_{n,\bvec{k}}|^2\rangle < \infty$, then $\lim_{\nu\to 0^+}\varepsilon_{v,\le m} = 0$ and the collisionless velocity-space dissipation satisfies
+    \begin{equation}
+        \varepsilon_v^{(0)} := \lim_{\nu\to 0^+}\varepsilon_v
+        = \lim_{\nu\to 0^+}\left[\Gamma_{m+1/2} - \varepsilon_{\perp,>m}\right]
+        = \lim_{\nu\to 0^+}\left[\Gamma_{m+1/2}^{+} - \Gamma_{m+1/2}^{-} - \varepsilon_{\perp,>m}\right],
+        \label{eq:anomalous_identity}
+    \end{equation}
+    whenever the limits exist (with the final equality holding whenever~\eqref{eq:pol_finite_hyp} holds at shell $m$ for all sufficiently small $\nu > 0$).
+    \item \textbf{(Velocity-Space Onsager Roughness Theorem)} Under the stationarity and upper-boundary hypotheses of Part~(2), suppose there exist $m_0 \ge \max(M_F, m_{\min}, 1)$, $C < \infty$, and $\alpha > 1/2$ such that: (i)~for every fixed $m \ge m_0$, the low-order energy (including $\kpar = 0$ modes) is uniformly bounded as $\nu \to 0^+$, and (ii)~uniformly as $\nu \to 0^+$,
+    \begin{equation}
+        \sum_{\bvec{k}} |\kpar|\,\langle |g_{m,\bvec{k}}|^2\rangle \le C\,m^{-\alpha} \qquad (\forall m \ge m_0).
+        \label{eq:onsager_hyp}
+    \end{equation}
+    (In particular,~\eqref{eq:onsager_hyp} automatically enforces the channel-finiteness condition~\eqref{eq:pol_finite_hyp} for all $m \ge m_0$.) Then $\limsup_{\nu\to 0^+}\varepsilon_v = 0$ (no anomalous collisionless velocity-space dissipation). By contraposition, a strictly positive collisionless dissipation anomaly ($\limsup_{\nu\to 0^+}\varepsilon_v > 0$ under bounded low-order energy) requires failure of the uniform weighted bound~\eqref{eq:onsager_hyp} for every $\alpha > 1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows immediately from the phase-rotation identities
+\[
+    g_{m,\bvec{k}}^* g_{m+1,\bvec{k}} = -\ii\,\sgn(\kpar)\,\tilde{g}_{m,\bvec{k}}^*\tilde{g}_{m+1,\bvec{k}}, \qquad
+    -\kpar\,\ImPart[g_m^* g_{m+1}] = |\kpar|\,\RePart[\tilde{g}_m^*\tilde{g}_{m+1}],
+\]
+combined with the complex polarization and parallelogram identities (recovering~\cite{Schekochihin2016}, Eqs.~(3.22)--(3.23)); under~\eqref{eq:pol_finite_hyp}, both nonnegative sums $\Gamma_{m+1/2}^{\pm}$ are finite and the signed flux series converges absolutely, validating termwise subtraction in~\eqref{eq:pol_split}. For Part~(2), summing~\eqref{eq:shell_budget} in steady state over $n = m+1, \dots, N$ (with $n \ge 2$ when $\tau_{\mathrm{eff}}>0$) gives $\sum_{n=m+1}^{N}(\varepsilon_{v,n} + \varepsilon_{\perp,n}) = \Gamma_{m+1/2} - \Gamma_{N+1/2}$; letting $N\to\infty$ using $\lim_{N\to\infty}\Gamma_{N+1/2} = 0$ yields~\eqref{eq:steady_identity}. Because $\varepsilon_{v,\le m} = \nu \sum_{n=0}^{m} n^p \sum_{\bvec{k}}\langle|g_{n,\bvec{k}}|^2\rangle$, uniform boundedness of low-order energy forces $\lim_{\nu\to 0^+}\varepsilon_{v,\le m} = 0$, giving~\eqref{eq:anomalous_identity}. (Notice that without bounded low-order energy on $\kpar=0$ modes, an undrained $\kpar=0$ mode forced at $m=2$ would accumulate $O(\nu^{-1})$ variance and finite collisional dissipation even with $\sum_{\bvec{k}}|\kpar|\langle|g_{m,\bvec{k}}|^2\rangle \equiv 0$.) For Part~(3), combining~\eqref{eq:pol_sum}--\eqref{eq:pol_split},~\eqref{eq:steady_identity}, and~\eqref{eq:onsager_hyp} yields, for every $m \ge m_0$,
+\begin{equation}
+    0 \le \varepsilon_{v,>m} \le \Gamma_{m+1/2} \le \Gamma_{m+1/2}^{+} + \Gamma_{m+1/2}^{-}
+    \le \frac{1}{2}\vth\sqrt{m+1}\,C\left(m^{-\alpha} + (m+1)^{-\alpha}\right)
+    \le \sqrt{2}\,C\,\vth\,m^{1/2-\alpha}.
+\end{equation}
+Taking $\limsup_{\nu\to 0^+}$ at fixed $m$ (using $\lim_{\nu\to 0^+}\varepsilon_{v,\le m} = 0$) gives $\limsup_{\nu\to 0^+}\varepsilon_v \le \sqrt{2}\,C\,\vth\,m^{1/2-\alpha}$; letting $m\to\infty$ with $\alpha > 1/2$ yields $\limsup_{\nu\to 0^+}\varepsilon_v = 0$.
+\end{proof}
+
+\subsection{Chiral Parity Structure, Flute Separation, 2D Pullback Theorem, and Bandwidth Barrier}
+
+Transforming~\eqref{eq:dk_hierarchy} into the phase-rotated basis $\tilde{g}_{m,\bvec{k}} = (\ii\,\sgn(\kpar))^m g_{m,\bvec{k}}$ for $\kpar \neq 0$ (and $m \ge 2$, or $m \ge 0$ if $\tau_{\mathrm{eff}}=0$) gives
+\begin{equation}
+    \partial_t \tilde{g}_{m,\bvec{k}} + (S_{\bvec{k}}\tilde{g}_{\cdot,\bvec{k}})_m
+    + \widetilde{\mathcal{N}}_{\bvec{k}}[\phi,\tilde{g}_m]
+    = -\nu_m\tilde{g}_{m,\bvec{k}} - \mu_\perp\kperp^{2q}\tilde{g}_{m,\bvec{k}} + \tilde{F}_{m,\bvec{k}},
+    \label{eq:rotated_dk}
+\end{equation}
+where $(S_{\bvec{k}}\psi)_m := |\kpar|\vth(\sqrt{m+1}\,\psi_{m+1} - \sqrt{m}\,\psi_{m-1})$ is skew-symmetric ($S_{\bvec{k}}^\dagger = -S_{\bvec{k}}$) and $(P\psi)_m := (-1)^m\psi_m$ is the Hermite parity operator.
+
+\begin{theorem}[Chiral Anti-Commutation, Triad Separation, Passive 2D Flute No-Echo Theorem, and Single-Hop Bandwidth Barrier]
+\label{thm:selection}
+For the transformed 3D drift-kinetic hierarchy~\eqref{eq:rotated_dk}:
+\begin{enumerate}
+    \item \textbf{(Chiral Anti-Commutation)} The parity operator $P$ is unitary, Hermitian ($P^2 = I$), and strictly anti-commutes with linear Hermite streaming:
+    \begin{equation}
+        P S_{\bvec{k}} + S_{\bvec{k}} P = 0 \qquad (\forall \bvec{k}).
+        \label{eq:chiral_anticomm}
+    \end{equation}
+    \item \textbf{(Triad Sector Separation~\cite{Schekochihin2016,Parker2016} with Explicit Flute Channel)} For every $\kpar \neq 0$, the transformed 3D $\bvec{E}\times\bvec{B}$ bracket decomposes identically into three disjoint triad classes:
+    \begin{equation}
+        \widetilde{\mathcal{N}}_{\bvec{k}}[\phi, \tilde{g}_m]
+        = \widetilde{\mathcal{N}}_{\bvec{k}}^{\mathrm{same}}[\phi, \tilde{g}_m]
+        + (-1)^m \widetilde{\mathcal{N}}_{\bvec{k}}^{\mathrm{flip}}[\phi, \tilde{g}_m]
+        + \widetilde{\mathcal{N}}_{\bvec{k}}^{\mathrm{flute}\to\mathrm{kin}}[\phi, g_m],
+        \label{eq:triad_split}
+    \end{equation}
+    summing respectively over $\kpar\qpar > 0$, $\kpar\qpar < 0$, and $\qpar = 0$. Acting on $\tilde{g}_{m+1/2}^{\pm}$:
+    \begin{align}
+        \tfrac{1}{2}\!\left(\widetilde{\mathcal{N}}^{\mathrm{same}}[\phi,\tilde{g}_m] \pm \widetilde{\mathcal{N}}^{\mathrm{same}}[\phi,\tilde{g}_{m+1}]\right)
+        &= \widetilde{\mathcal{N}}^{\mathrm{same}}\!\left[\phi, \tilde{g}_{m+1/2}^{\pm}\right], \label{eq:same_preserves}\\
+        \tfrac{1}{2}\!\left((-1)^m\widetilde{\mathcal{N}}^{\mathrm{flip}}[\phi,\tilde{g}_m] \pm (-1)^{m+1}\widetilde{\mathcal{N}}^{\mathrm{flip}}[\phi,\tilde{g}_{m+1}]\right)
+        &= (-1)^m \widetilde{\mathcal{N}}^{\mathrm{flip}}\!\left[\phi, \tilde{g}_{m+1/2}^{\mp}\right], \label{eq:flip_swaps}
+    \end{align}
+    so same-sign triads preserve the $(+)$ and $(-)$ sectors identically, direct single-hop sign-flipping triads swap $(+)\leftrightarrow(-)$ via $P$, and $\qpar=0$ modes enter only through $\widetilde{\mathcal{N}}^{\mathrm{flute}\to\mathrm{kin}}$ (noting that in a full 3D ladder, composite two-step transfers $+k\to 0\to -k$ mediated by $\qpar=0$ flute modes can also generate echoes indirectly).
+    \item \textbf{(Passive 2D Flute Lagrangian Pullback No-Echo Theorem)} Consider passive ($\tau_{\mathrm{eff}}=0$) 2D flute advection $\phi = \phi(\bvec{x}_\perp, t)$ ($\ppar \equiv 0$) generating a regular, area-preserving 2D flow $\bvec{X}_\perp(t;\bvec{x}_\perp)$ of arbitrary amplitude and temporal correlation. Then $\kpar = \qpar$ for every triad, so $\widetilde{\mathcal{N}}^{\mathrm{flip}} \equiv 0$ and $\widetilde{\mathcal{N}}^{\mathrm{flute}\to\mathrm{kin}} \equiv 0$ identically: nonlinear advection produces identically zero $(+)\leftrightarrow(-)$ conversion at every $\mu_\perp \ge 0$. Moreover, when $\mu_\perp = 0$, the unitary pullback $(U(t) f)(\bvec{x}_\perp) := f(\bvec{X}_\perp(t;\bvec{x}_\perp))$ removes advection exactly, reducing~\eqref{eq:dk_hierarchy} at each $\kpar\neq 0$ to the linear 1D Landau hierarchy driven by the pulled-back source $F^{\mathrm{L}}(t) = U(t)F(t)$. For any white-in-time forcing $F$ \emph{independent of} the advecting flow $\bvec{u}_\perp$ with trace-class spatial covariance operator $Q_{mn}(\kpar)$ on $L^2(\mathbb{T}_\perp^2)$, although $U(t)Q_{mn}U(t)^\dagger \neq Q_{mn}$ in general (changing the $\bvec{k}_\perp$ spectrum), unitarity preserves the perpendicular trace $\Tr_{L^2(\mathbb{T}_\perp^2)}[U(t)Q_{mn}(\kpar)U(t)^\dagger] = \Tr_{L^2(\mathbb{T}_\perp^2)}[Q_{mn}(\kpar)]$ identically. Because $S_{\kpar}$ and $\nu_m$ act independently of $\bvec{x}_\perp$, the perpendicular-integrated Hermite covariance $\mathcal{C}_{mn}(\kpar) := \sum_{\bvec{k}_\perp}\langle g_{m,\bvec{k}}g_{n,\bvec{k}}^*\rangle$ obeys the exact unadvected linear 1D equation, yielding identical stationary $E_m(\kpar)$, $\Gamma_{m+1/2}^{\pm}(\kpar)$, and $R_{m+1/2}(\kpar) \equiv R_{m+1/2}^{\mathrm{lin}}(\kpar)$ (and $f_{\mathrm{coll}} = \varepsilon_v/P_{\mathrm{inj}} = 1$ in steady state whenever collisions are the sole sink). At $\mu_\perp > 0$, any reduction in $\varepsilon_v/(\varepsilon_v+\varepsilon_\perp)$ occurs strictly through perpendicular cascade drainage $\varepsilon_\perp$, not echo conversion.
+    \item \textbf{(Single-Hop Kinematic Parallel-Bandwidth Barrier)} If $\phi_{\bvec{p}}$ is bandlimited to $|\ppar| \le K_{\parallel,\phi}$, then for every wavevector with $|\kpar| > K_{\parallel,\phi}$, both $\widetilde{\mathcal{N}}_{\bvec{k}}^{\mathrm{flip}} \equiv 0$ and $\widetilde{\mathcal{N}}_{\bvec{k}}^{\mathrm{flute}\to\mathrm{kin}} \equiv 0$ identically: direct single-hop nonlinear echo generation is strictly forbidden above $K_{\parallel,\phi}$. (In strong turbulence, energy forced at $|\kpar| > K_{\parallel,\phi}$ can generate echoes only indirectly after cascading downward via multi-step same-sign $\kpar$-transfers into the echo-active core $|\kpar| \le K_{\parallel,\phi}$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct evaluation gives $(PS_{\bvec{k}}\psi)_m = (-1)^m|\kpar|\vth(\sqrt{m+1}\psi_{m+1}-\sqrt{m}\psi_{m-1}) = -(S_{\bvec{k}}P\psi)_m$, proving~\eqref{eq:chiral_anticomm}. For $\qpar\neq 0$, $(\ii\,\sgn(\kpar))^m(-\ii\,\sgn(\qpar))^m = (\sgn(\kpar\qpar))^m \in \{+1, (-1)^m\}$, giving~\eqref{eq:triad_split}--\eqref{eq:flip_swaps} (consistent with~\cite{Schekochihin2016}, Eqs.~(3.8)--(3.9), and~\cite{Parker2016}, Eq.~(8)). For Part~(3), $\nabla_\perp\cdot\bvec{u}_\perp = 0$ makes $U(t)$ unitary on $L^2(\mathbb{T}_\perp^2)$ and independent of $z$ and $m$, so $U(t)$ commutes with $S_{\kpar}$ and $\nu_m$ when $\mu_\perp = 0$ and $\tau_{\mathrm{eff}} = 0$. Setting $g_m^{\mathrm{L}} := U(t)g_m$, unitarity gives $\mathcal{C}_{mn}(\kpar) = \Tr_\perp[\langle g_m g_n^\dagger\rangle] = \Tr_\perp[\langle g_m^{\mathrm{L}}(g_n^{\mathrm{L}})^\dagger\rangle]$; for white-in-time forcing independent of $\bvec{u}_\perp$, the conditional pulled-back forcing covariance is $2\,U(t)Q_{mn}(\kpar)U(t)^\dagger\,\delta(t-t')$, whose perpendicular trace equals $2\Tr_\perp[Q_{mn}(\kpar)]\,\delta(t-t')$ by cyclicity of trace, leaving the closed evolution of $\mathcal{C}_{mn}(\kpar)$ identical to the unadvected linear hierarchy. (By contrast, $U(t)Q_{mn}U(t)^\dagger \neq Q_{mn}$ in general, so two-point $\bvec{k}_\perp$ spectra change under advection; a nonconstant Fourier multiplier $\tau_{\mathrm{eff}}(\bvec{k}_\perp)$ does not commute with $U(t)$, and time-correlated spatially structured forcing acquires altered Lagrangian temporal correlations.) Part~(4) follows immediately from $\kpar = \ppar + \qpar$: if $|\kpar|>K_{\parallel,\phi}$, then $\kpar\qpar < 0 \implies |\ppar|=|\kpar|+|\qpar|>K_{\parallel,\phi}$ and $\qpar=0 \implies |\ppar|=|\kpar|>K_{\parallel,\phi}$, both contradicting $|\ppar|\le K_{\parallel,\phi}$.
+\end{proof}
+
+\subsection{Exact Closed Finite-\texorpdfstring{$\tau_c$}{tau\_c} Master Equations and Exact \texorpdfstring{$\nu=0$}{nu=0} Kraichnan Solution}
+
+To analyze finite advection correlation time $\tau_c \in [0,\infty]$ and propagating wave sweeping $\omega_p$ without closure approximations, we study an \textbf{explicitly projected two-mode ($\kpar = \pm k_0$) sign-flipping stochastic reduction} of~\eqref{eq:rotated_dk}. Specifically, retaining a single opposite-sign pair $\kpar = \pm k_0$ ($\omega_0 := k_0\vth$) coupled by a real-valued propagating dichotomous (telegraph) advecting mode carrying $\ppar = \pm 2k_0$ and nonzero perpendicular cross-product $C_{\bvec{p},\bvec{q}} \neq 0$ (projected onto the $\pm k_0$ subspace, truncating higher ladder harmonics $\pm 3k_0, \dots$ that arise in the full periodic $\kpar$-ladder), with symmetric two-state Markov switching $\xi(t) \in \{-1,+1\}$ of rate $(2\tau_c)^{-1}$ and exact autocorrelation $\langle\xi(t)\xi(t')\rangle = \ee^{-|t-t'|/\tau_c}$, sign-flipping rate $\gamma_1$, wave-sweeping frequency $\omega_p = 2k_0 v_p$ (reflecting that reality $\phi_{-\bvec{p}}=\phi_{\bvec{p}}^*$ enforces $|\phi_{+\bvec{p}}|=|\phi_{-\bvec{p}}|$, so Alfv\'enic imbalance enters dynamically through propagating-wave phase speed $v_p$), and uniform spatial drainage $\gamma_\perp \ge 0$, passing to the co-rotating frame $\hat{g}_{\pm} = \ee^{\pm\ii(\omega_p/2)t}\tilde{g}_{\pm}$ removes all explicit wave-phase time dependence:
+\begin{equation}
+    \partial_t \hat{g}_+ + \left(L - \ii\frac{\omega_p}{2}\right)\hat{g}_+ + \ii\gamma_1\xi(t) P \hat{g}_- = \hat{f}_+,
+    \qquad
+    \partial_t \hat{g}_- + \left(L + \ii\frac{\omega_p}{2}\right)\hat{g}_- + \ii\gamma_1\xi(t) P \hat{g}_+ = \hat{f}_-,
+    \label{eq:telegraph_sde}
+\end{equation}
+where $L = S + \operatorname{diag}(\gamma_\perp + \nu m^p)$ and $\hat{f}_+, \hat{f}_-$ are independent circularly symmetric complex Gaussian white-noise sources \emph{independent of the symmetric switching process $\xi(t)$}, with zero pseudocovariance $\langle \hat{f}_{m,\sigma}(t)\hat{f}_{n,\sigma'}(t')\rangle = 0$ and covariance $\langle \hat{f}_{m,\sigma}(t)\hat{f}_{n,\sigma'}^*(t')\rangle = 2Q_0\delta_{m,0}\delta_{n,0}\delta_{\sigma,\sigma'}\delta(t-t')$ (so that $(\hat{f}_+,\hat{f}_-) \stackrel{d}{=} (\overline{\hat{f}_-},\overline{\hat{f}_+})$).
+
+\begin{theorem}[Exact Shapiro--Loginov Closure, Exact $\nu=0$ Kraichnan Continuum Solution, Touchard $O(\nu)$ Heating Law, and Frozen Dirac--Hermite Gap]
+\label{thm:master}
+For the projected two-mode stochastic system~\eqref{eq:telegraph_sde} with $Q_0 > 0$ and $\gamma_\perp + \nu > 0$ (assuming existence and uniqueness of the stationary second moments; for finite truncations with $\gamma_\perp = 0$ we take $M \ge 2$ so density-conserving collisions provide a sink):
+\begin{enumerate}
+    \item \textbf{(Exact Closed Finite-$\tau_c$ Shapiro--Loginov Equations)} Define the per-branch stationary Hermitian covariance $C := \langle\hat{g}_+\hat{g}_+^\dagger\rangle = C^\dagger$ (with per-branch shell energy $E_m := \frac{1}{2}C_{mm}$, per-branch injection $Q_0$, and total two-branch injection $2Q_0$) and noise-weighted cross-covariance $K := \ii\langle\xi(t)\hat{g}_+\hat{g}_-^\dagger\rangle$. Because $\hat{f}_+, \hat{f}_-$ are independent circularly symmetric complex Gaussian sources (hence conjugate-exchange invariant) independent of the symmetric Markov process $\xi(t)$, the system obeys the exact distributional conjugate symmetry $(\hat{g}_+,\hat{g}_-,\xi)\stackrel{d}{=}(\overline{\hat{g}_-},\overline{\hat{g}_+},-\xi)$ and has zero $\xi$-weighted forcing cross-covariance, giving $C_{--} := \langle\hat{g}_-\hat{g}_-^\dagger\rangle = \overline{C} = C^T$. The Shapiro--Loginov formula~\cite{ShapiroLoginov1978} and $\xi(t)^2 \equiv 1$ yield the exact closed linear system:
+    \begin{equation}
+        L C + C L^T - \gamma_1\left(P K^\dagger + K P\right) = 2 Q, \qquad
+        L_s K + K L_s^T = \gamma_1\left(P C^T - C P\right),
+        \label{eq:shapiro_loginov}
+    \end{equation}
+    where $Q = \operatorname{diag}(Q_0, 0, \dots)$ and $L_s := L + (\frac{1}{2\tau_c} - \ii\frac{\omega_p}{2})I$ (splitting the Shapiro--Loginov relaxation $\tau_c^{-1}K$ symmetrically between $L_s K$ and $K L_s^T$). Because $(P C^T - C P)^T = -(P C^T - C P)$ is strictly skew-symmetric, $K^T = -K$ ($\operatorname{diag}(K)\equiv 0$), guaranteeing exact per-branch free-energy conservation $\Tr(P K^\dagger + K P) \equiv 0$ and $\varepsilon_v + \varepsilon_\perp = Q_0$. For balanced eddies ($\omega_p = 0$), $C = C^T$ is real symmetric, $K = -K^T$ is real skew-symmetric, and $-(P K^\dagger + K P) = +[P, K]$.
+    \item \textbf{(Exact Finite-$M$ Kraichnan Limit and SPD Parity-Reduced Operator)} On any fixed finite Hermite truncation $M$, in the white-noise limit $\tau_c \to 0$ with $D_0 := \gamma_1^2\tau_c$ and $\Omega := \omega_p\tau_c$ held fixed, the imaginary terms $\pm\ii\Omega$ cancel identically in $-\gamma_1(PK^\dagger+KP)$ and the unique Hermitian stationary solution of~\eqref{eq:shapiro_loginov} converges to the unique (hence real symmetric) solution of
+    \begin{equation}
+        L C + C L^T + 2 D_{\mathrm{flip}}\left(C - P C P\right) = 2 Q,
+        \qquad D_{\mathrm{flip}} := \frac{\gamma_1^2\tau_c}{1 + (\omega_p\tau_c)^2}.
+        \label{eq:kraichnan_exact}
+    \end{equation}
+    The echo operator $2D_{\mathrm{flip}}(C - PCP)$ vanishes on even-parity entries ($m+n$ even) and equals $+4D_{\mathrm{flip}}C_{mn}$ on odd-parity entries ($m+n$ odd, including the flux diagonal $C_{m,m+1}$). Splitting $C = C_e + C_o$ ($PC_eP=+C_e, PC_oP=-C_o$) eliminates $C_o = -(SC_e - C_e S)/(d_m+d_n)$ ($d_m = \gamma_\perp + \nu m^p + 2D_{\mathrm{flip}}$), yielding a strictly symmetric positive-definite 9-point sparse operator on $C_e$.
+    \item \textbf{(Exact Closed-Form $\nu=0$ Kraichnan Solution, Exact $R_\infty$, and Rigorous Touchard $O(\nu)$ Heating Law)} For any $\omega_0 > 0$, $\gamma_\perp > 0$, and $D_{\mathrm{flip}} \ge 0$, at $\nu = 0$ the infinite-dimensional covariance equation~\eqref{eq:kraichnan_exact} is solved \emph{exactly} by the generating-function representation
+    \begin{equation}
+        C_{mn}^{(0)} = 2 Q_0 \int_{-\infty}^{\infty} \rho(x)\,v_m(x)\,v_n(x)\,\dd x,
+        \qquad v_m(x) := \ee^{-x^2/2}\frac{x^m}{\sqrt{m!}},
+        \label{eq:exact_genfun}
+    \end{equation}
+    where $\rho(x)$ satisfies the exact one-dimensional two-directional kinetic ODE
+    \begin{equation}
+        \omega_0 \rho'(x) + 2\gamma_\perp \rho(x) + 2 D_{\mathrm{flip}}\left[\rho(x) - \rho(-x)\right] = \delta(x),
+        \label{eq:exact_rho_ode}
+    \end{equation}
+    whose unique integrable solution is $\rho(x) = A_+\ee^{-\lambda x}$ ($x>0$) and $\rho(x) = A_-\ee^{\lambda x}$ ($x<0$), with
+    \begin{align}
+        \lambda &= \frac{2\sqrt{\gamma_\perp(\gamma_\perp + 2 D_{\mathrm{flip}})}}{\omega_0}, \qquad
+        A_+ = \frac{1}{\omega_0(1 - R_\infty)}, \nonumber\\
+        R_\infty &:= \frac{A_-}{A_+} = \frac{D_{\mathrm{flip}}}{\gamma_\perp + D_{\mathrm{flip}} + \sqrt{\gamma_\perp(\gamma_\perp + 2 D_{\mathrm{flip}})}}.
+        \label{eq:exact_lambda_Rinf}
+    \end{align}
+    Consequently, at fixed $\gamma_\perp > 0$:
+    \begin{itemize}
+        \item[(a)] \emph{Constant asymptotic echo reflection:} Rather than decaying to zero at high $m$, the $\nu=0$ reflection ratio approaches the exact constant
+        \begin{equation}
+            \lim_{m\to\infty} R_{m+1/2}^{(0)} = R_\infty \in [0, 1),
+            \label{eq:exact_Rinf_limit}
+        \end{equation}
+        which is strictly positive for every $D_{\mathrm{flip}} > 0$ (and vanishes at $D_{\mathrm{flip}} = 0$).
+        \item[(b)] \emph{Exact large-$m$ stretched-exponential spectrum:} Evaluating $E_m^{(0)} = \frac{1}{2}C_{mm}^{(0)} = Q_0(A_+ + A_-)\int_0^\infty \ee^{-\lambda x - x^2}\frac{x^{2m}}{m!}\,\dd x$ by Laplace's method yields
+        \begin{equation}
+            E_m^{(0)} \;\sim\; \frac{Q_0}{2\omega_0}\sqrt{1 + \frac{2 D_{\mathrm{flip}}}{\gamma_\perp}}\,\frac{\ee^{\lambda^2/8}}{\sqrt{m}}\,\ee^{-\lambda\sqrt{m}} \qquad (m\to\infty).
+            \label{eq:exact_Em_asymp}
+        \end{equation}
+        \item[(c)] \emph{Exact Touchard-polynomial $O(\nu)$ heating law and exact suppression ratio:} For every positive integer $p \in \mathbb{Z}_{>0}$, uniform stretched-exponential tail contraction guarantees $\lim_{\nu\to 0^+}\sum_{m=1}^{\infty} m^p C_{mm}^{(\nu)} = \sum_{m=1}^{\infty} m^p C_{mm}^{(0)} < \infty$, yielding the exact small-$\nu$ collisional heating coefficient
+        \begin{equation}
+            c_p(D_{\mathrm{flip}},\gamma_\perp) := \lim_{\nu\to 0^+} \frac{f_{\mathrm{coll}}^{(p)}(D_{\mathrm{flip}},\gamma_\perp)}{\nu}
+            = \frac{2}{\omega_0}\sqrt{1 + \frac{2 D_{\mathrm{flip}}}{\gamma_\perp}}\sum_{k=1}^{p}\frac{S(p,k)\,(2k)!}{\lambda^{2k+1}},
+            \label{eq:touchard_law}
+        \end{equation}
+        where $S(p,k)$ are Stirling numbers of the second kind. Writing $a := 1 + 2D_{\mathrm{flip}}/\gamma_\perp$, $\lambda_0 := 2\gamma_\perp/\omega_0$, and $w_k := S(p,k)(2k)!\,\lambda_0^{-(2k+1)}$, both echo-free ($D_{\mathrm{flip}}=0$) and echo-active ($D_{\mathrm{flip}}>0$) hierarchies exhibit $O(\nu)$ vanishing as $\nu\to 0^+$ at fixed $\gamma_\perp > 0$, while echoes suppress the heating coefficient by the \emph{exact finite-sum ratio}
+        \begin{equation}
+            \frac{c_p(D_{\mathrm{flip}},\gamma_\perp)}{c_p(0,\gamma_\perp)}
+            = \frac{\sum_{k=1}^{p} w_k\,a^{-k}}{\sum_{k=1}^{p} w_k}.
+            \label{eq:suppression_law}
+        \end{equation}
+        For Lenard--Bernstein collisions ($p=1$),~\eqref{eq:suppression_law} equals $a^{-1} = (1 + 2D_{\mathrm{flip}}/\gamma_\perp)^{-1}$ identically. For general integer $p \ge 2$ at fixed $\gamma_\perp,\omega_0 > 0$, taking $a \to \infty$ selects the $k=1$ term, yielding the asymptotic scaling $\frac{w_1}{\sum_k w_k} a^{-1}$; the steeper $a^{-p}$ suppression occurs specifically across the intermediate weak-drainage window $\gamma_\perp \ll D_{\mathrm{flip}} \ll \omega_0^2/\gamma_\perp$ (where $\lambda = \lambda_0\sqrt{a} \ll 1$ so the $k=p$ term dominates). By contrast, at $\gamma_\perp = 0$, $f_{\mathrm{coll}} = 1$ identically for all $\nu > 0$ and all $D_{\mathrm{flip}} \ge 0$.
+    \end{itemize}
+    \item \textbf{(Frozen-Eddy Massive 1D Dirac--Hermite Identity and Operator-Resolvent Detuning)} In the frozen-eddy limit ($\tau_c \to \infty$), the undamped ($\gamma_\perp=\nu=0$) effective generator $H_{\mathrm{eff}} = S + \ii\gamma_1 P$ obeys, by~\eqref{eq:chiral_anticomm}, the exact square identity
+    \begin{equation}
+        \left(S + \ii\gamma_1 P\right)^2 = S^2 + \ii\gamma_1(SP + PS) - \gamma_1^2 P^2 = S^2 - \gamma_1^2 I,
+        \label{eq:dirac_hermite}
+    \end{equation}
+    which enforces an exact frequency-space spectral gap $|\ImPart(\lambda)| \ge \gamma_1$ on its skew-Hermitian domain (and similarly $G^2 = A^2 - \gamma_1^2 I$ for the doubled co-rotating generator $G = \operatorname{diag}(S-\ii\omega_p/2, S+\ii\omega_p/2) + \ii\gamma_1 P\sigma_x$ at arbitrary $\omega_p$). For $\omega_p = 0$ and $\gamma_\perp + \nu > 0$, the exact stationary frozen-eddy covariance is $C_\infty = \RePart(C_+)$ solving $(L+\ii\gamma_1 P)C_+ + C_+(L+\ii\gamma_1 P)^\dagger = 2Q$. At finite $\tau_c > 0$, propagating wave sweeping enters~\eqref{eq:shapiro_loginov} through the full operator resolvent $K = \gamma_1(\mathcal{L} + (\tau_c^{-1} - \ii\omega_p)I)^{-1}(PC^T - CP)$ (where $\mathcal{L}X = LX + XL^T$), reducing to the scalar Lorentzian factor in~\eqref{eq:kraichnan_exact} in the Kraichnan small-$\tau_c$ scaling limit.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1): Differentiating $C = \langle\hat{g}_+\hat{g}_+^\dagger\rangle$ and $J = \langle\xi\hat{g}_+\hat{g}_-^\dagger\rangle = -\ii K$ via~\eqref{eq:telegraph_sde}, using Shapiro--Loginov $\frac{\dd}{\dd t}\langle\xi\Phi\rangle = \langle\xi\dot{\Phi}\rangle - \tau_c^{-1}\langle\xi\Phi\rangle$, $\xi^2 = 1$, and $C_{--} = C^T$, yields~\eqref{eq:shapiro_loginov}. Taking the transpose of the second equation gives $L_s K^T + K^T L_s^T = -\gamma_1(P C^T - C P)$, so $K^T = -K$ by uniqueness, whence $\operatorname{diag}(K)=0$ and $\Tr(PK^\dagger+KP)=0$.
+
+Part~(2): On any fixed finite Hermite truncation $M$, the operator $\mathcal{L}X = LX + XL^T$ is bounded, so expanding $K = \gamma_1(\tau_c^{-1}-\ii\omega_p + \mathcal{L})^{-1}B$ (with $B := PC^T - CP$) as $\tau_c\to 0$ at fixed $D_0 = \gamma_1^2\tau_c, \Omega = \omega_p\tau_c$ (hence $\gamma_1 = \sqrt{D_0/\tau_c}$) yields
+\begin{equation}
+    K = \frac{\gamma_1\tau_c}{1-\ii\Omega} B - \frac{\gamma_1\tau_c^2}{(1-\ii\Omega)^2}\mathcal{L}B + O(\tau_c^{5/2})
+    = \frac{\gamma_1\tau_c}{1-\ii\Omega} B + O(\tau_c^{3/2}).
+\end{equation}
+Since $K^T = -K$ implies $K^\dagger = -\overline{K}$, and $\overline{B} = \overline{PC^T - CP} = PC - C^T P$ for Hermitian $C = C^\dagger$, we have $K^\dagger = \frac{\gamma_1\tau_c}{1+\ii\Omega}(C^T P - PC) + O(\tau_c^{3/2})$ and $P\overline{B} = -BP = C - PC^T P$. Combining $(1+\ii\Omega)^{-1} + (1-\ii\Omega)^{-1} = 2/(1+\Omega^2)$ cancels the imaginary $\pm\ii\Omega$ terms identically while multiplying the $O(\tau_c^{3/2})$ remainder by $\gamma_1 = O(\tau_c^{-1/2})$ to give $O(\tau_c)$:
+\begin{align}
+    -\gamma_1\left(P K^\dagger + K P\right)
+    &= D_{\mathrm{flip}}\left[P\overline{B} - B P\right] + O(\tau_c) \nonumber\\
+    &= D_{\mathrm{flip}}\left[P(PC - C^T P) - (PC^T - CP)P\right] + O(\tau_c) \nonumber\\
+    &= 2 D_{\mathrm{flip}}\left(C - P C^T P\right) + O(\tau_c),
+\end{align}
+valid identically for every complex Hermitian $C$. Splitting the limiting Hermitian matrix $C = C_R + \ii C_I$ into real symmetric $C_R$ and real skew-symmetric $C_I$ decouples the real-coefficient limiting operator $\mathcal{K}(C) := LC + CL^T + 2D_{\mathrm{flip}}(C - PC^T P)$ into an inhomogeneous equation for $C_R$ and a homogeneous equation $L C_I + C_I L^T + 2D_{\mathrm{flip}}(C_I + P C_I P) = 0$ for $C_I$. Taking the Frobenius inner product $\langle X, Y\rangle_F = \Tr(X^T Y)$ with $C_I$ eliminates the skew-symmetric streaming term $\Tr(C_I^T(SC_I + C_I S^T)) = 0$ and gives
+\begin{equation}
+    2\Tr(C_I^T D C_I) + D_{\mathrm{flip}}\|C_I + P C_I P\|_F^2
+    = \sum_{m,n=0}^{M-1}(D_{mm} + D_{nn})(C_I)_{mn}^2 + D_{\mathrm{flip}}\|C_I + P C_I P\|_F^2 = 0,
+\end{equation}
+where $2\Tr(C_I^T D C_I) = -2\Tr(D C_I^2) \ge 0$ since $C_I^T = -C_I$. Because skew-symmetry already forces $(C_I)_{mm} = 0$ on the diagonal, while every off-diagonal entry ($m \neq n$) satisfies $\max(m,n) \ge 1$ and hence $D_{mm} + D_{nn} > 0$ (even at $\gamma_\perp = 0, \nu > 0$ with $M \ge 2$), every entry of $C_I$ must vanish: $C_I = 0$ identically. Likewise, a difference $\Delta_R$ of two real symmetric solutions satisfies $\sum_{m,n}(D_{mm}+D_{nn})(\Delta_R)_{mn}^2 + D_{\mathrm{flip}}\|\Delta_R - P\Delta_R P\|_F^2 = 0$; at $\gamma_\perp = 0, \nu > 0$ this forces $(\Delta_R)_{mn} = 0$ for all $(m,n) \neq (0,0)$, and the $(0,1)$ equation then gives $\omega_0(\Delta_R)_{00} = 0$, so $\Delta_R = 0$. Therefore the finite-dimensional linear operator $\mathcal{K}$ is invertible on $\mathbb{C}^{M\times M}_{\mathrm{Herm}}$. Writing the exact finite-$\tau_c$ Schur-complement operator as $\mathcal{K}_{\tau_c} = \mathcal{K} + O(\tau_c)$, continuity of matrix inversion guarantees $\mathcal{K}_{\tau_c}^{-1} \to \mathcal{K}^{-1}$ as $\tau_c \to 0$, so the unique Hermitian stationary solution $C^{(\tau_c)} = \mathcal{K}_{\tau_c}^{-1}(2Q)$ converges to the unique real symmetric solution $C = C^T$ of~\eqref{eq:kraichnan_exact}. Splitting $C = C_e + C_o$ with $PSP=-S$ and $PDP=+D$ gives $(d_m+d_n)(C_o)_{mn} = -(SC_e - C_e S)_{mn}$; substituting into the even block yields a parity-reduced Schur-complement operator $\mathcal{A}$ that is strictly symmetric positive-definite in the Frobenius inner product $\langle X, Y\rangle_F = \Tr(X^T Y)$ (with multiplicity weights $2$ on off-diagonal pairs in compressed upper-triangular coordinates): $\langle C_e, \mathcal{A}C_e\rangle_F = 2\Tr(DC_e^2) + \sum_{m+n\text{ odd}}|(SC_e - C_e S)_{mn}|^2/(d_m+d_n) > 0$.
+
+Part~(3): Since $v_m'(x) = -x v_m(x) + \sqrt{m}\,v_{m-1}(x) = -\sqrt{m+1}\,v_{m+1}(x) + \sqrt{m}\,v_{m-1}(x)$, one has $(Sv(x))_m = -\omega_0 v_m'(x)$, $P v(x) = v(-x)$, and $v_m(0) = \delta_{m,0}$. Substituting~\eqref{eq:exact_genfun} into~\eqref{eq:kraichnan_exact} at $\nu=0$ and integrating $S C + C S^T = -\omega_0 \cdot 2Q_0 \int \rho(x) (v'(x)v(x)^T + v(x)v'(x)^T)\,\dd x = +2Q_0\omega_0 \int \rho'(x) v(x)v(x)^T\,\dd x$ by parts reduces~\eqref{eq:kraichnan_exact} identically to~\eqref{eq:exact_rho_ode}. Substituting $\rho(x) = A_+\ee^{-\lambda x}$ ($x>0$) and $A_-\ee^{\lambda x}$ ($x<0$) into~\eqref{eq:exact_rho_ode} yields $(2\gamma_\perp+2D_{\mathrm{flip}}-\omega_0\lambda)A_+ = 2D_{\mathrm{flip}}A_-$ and $(2\gamma_\perp+2D_{\mathrm{flip}}+\omega_0\lambda)A_- = 2D_{\mathrm{flip}}A_+$ plus the jump condition $\omega_0(A_+-A_-)=1$, giving~\eqref{eq:exact_lambda_Rinf} uniquely. For~\eqref{eq:exact_Rinf_limit}, using $v_m(x)\pm v_{m+1}(x) = v_m(x)(1 \pm x/\sqrt{m+1})$, the positive-$x$ integral concentrates near $x = +\sqrt{m}$ (contributing purely to $\Gamma_{m+1/2}^+$ with weight $A_+$) while the negative-$x$ integral concentrates near $x = -\sqrt{m}$ (contributing purely to $\Gamma_{m+1/2}^-$ with weight $A_-$), giving $\lim_{m\to\infty} R_{m+1/2}^{(0)} = A_-/A_+ = R_\infty$. For~\eqref{eq:exact_Em_asymp}, applying Laplace's method to $I_m(\lambda) = \frac{1}{m!}\int_0^\infty \ee^{-\lambda x - x^2} x^{2m}\,\dd x$ around the saddle $x_0 = \sqrt{m} - \lambda/4 + O(m^{-1/2})$ with second derivative $-4 + O(m^{-1/2})$ gives a Gaussian factor $\sqrt{2\pi/4} = \sqrt{\pi/2}$; dividing by Stirling's $m! \sim \sqrt{2\pi m}\,m^m\ee^{-m}$ yields $I_m(\lambda) \sim \frac{\ee^{\lambda^2/8}}{2\sqrt{m}}\ee^{-\lambda\sqrt{m}}$ (matching $I_m(0)=\frac{\Gamma(m+1/2)}{2\Gamma(m+1)}\sim \frac{1}{2\sqrt{m}}$). Multiplying by $Q_0(A_+ + A_-) = \frac{Q_0}{\omega_0}\sqrt{1+2D_{\mathrm{flip}}/\gamma_\perp}$ gives~\eqref{eq:exact_Em_asymp}.
+
+For the weighted-moment convergence in Part~(3c), consider first the finite-Galerkin truncations $C^{(\nu,M)}$ ($M \ge 2$) of~\eqref{eq:kraichnan_exact} at fixed $\gamma_\perp > 0$ and $\nu \ge 0$, which satisfy the exact trace balance $\gamma_\perp \sum_{n=0}^{M-1} C_{nn}^{(\nu,M)} + \nu\sum_{n=1}^{M-1} n^p C_{nn}^{(\nu,M)} = Q_0$ and positive semidefiniteness (being exact covariances of the truncated Kraichnan SDE), so $T_0^{(\nu,M)} := \sum_{n=0}^{M-1} C_{nn}^{(\nu,M)} \le Q_0/\gamma_\perp$ and $\Gamma_{M-1/2}^{(\nu,M)} = 0$. Summing the diagonal of the truncated equation over $n = m, \dots, M-1$ ($1 \le m \le M-2$) gives the exact finite-$M$ tail bound
+\begin{align}
+    2\gamma_\perp T_m^{(\nu,M)} &\le 2\gamma_\perp T_m^{(\nu,M)} + 2\nu\sum_{n=m}^{M-1} n^p C_{nn}^{(\nu,M)}
+    = 2\Gamma_{m-1/2}^{(\nu,M)} \nonumber\\
+    &\le \omega_0\sqrt{m}\left(C_{m-1,m-1}^{(\nu,M)} + C_{m,m}^{(\nu,M)}\right)
+    = \omega_0\sqrt{m}\left(T_{m-1}^{(\nu,M)} - T_{m+1}^{(\nu,M)}\right),
+\end{align}
+where $T_m^{(\nu,M)} := \sum_{n=m}^{M-1} C_{nn}^{(\nu,M)}$. Using $T_{m+1}^{(\nu,M)} \le T_m^{(\nu,M)}$ and rearranging gives the uniform-in-$(\nu,M)$ two-step contraction
+\begin{equation}
+    T_{m+1}^{(\nu,M)} \le \frac{T_{m-1}^{(\nu,M)}}{1 + 2\gamma_\perp/(\omega_0\sqrt{m})} \qquad (\forall\, 1 \le m \le M-2,\ \forall \nu \ge 0).
+\end{equation}
+Iterating over $m$ yields a uniform-in-$(\nu,M)$ stretched-exponential envelope $C_{mm}^{(\nu,M)} \le T_m^{(\nu,M)} \le (Q_0/\gamma_\perp)\exp(-c_1\sqrt{m} + c_2)$ with constants $c_1, c_2 > 0$ independent of $\nu$ and $M$. Passing to $M \to \infty$ by diagonal compactness and dominated convergence yields a finite-trace PSD stationary solution $C^{(\nu)}$ obeying the same uniform-in-$\nu$ stretched-exponential tail bound $C_{mm}^{(\nu)} \le (Q_0/\gamma_\perp)\exp(-c_1\sqrt{m}+c_2)$ (which via the polarization bound~\eqref{eq:pol_sum}--\eqref{eq:pol_split} directly implies $\lim_{N\to\infty}\Gamma_{N+1/2}^{(\nu)} = 0$, corroborated by monotonicity of $\Gamma_{N+1/2}^{(\nu)}$ from the stationary diagonal balance). Because $\sum_{m=1}^{\infty} m^p \exp(-c_1\sqrt{m}) < \infty$ for every positive integer $p$, every subsequence of $\{C^{(\nu)}\}_{\nu>0}$ has a componentwise limit in the finite-trace PSD class satisfying the $\nu=0$ equation~\eqref{eq:kraichnan_exact} with uniformly stretched-exponentially decaying tails (ensuring vanishing upper-boundary flux $\Gamma_{N+1/2}\to 0$). Within this class, the $\nu=0$ solution is unique: because positive semidefiniteness ($|C_{mn}| \le \sqrt{C_{mm}C_{nn}}$) extends diagonal stretched-exponential decay to all off-diagonal entries, any difference $\Delta$ of two stretched-exponentially decaying symmetric PSD solutions satisfies $\Delta, S\Delta \in \mathrm{HS}$ (Hilbert--Schmidt), so $\Tr(\Delta^T(S\Delta+\Delta S^T)) = 0$ by skew-symmetry of $S$, leaving $2\gamma_\perp\|\Delta\|_F^2 + D_{\mathrm{flip}}\|\Delta - P\Delta P\|_F^2 = 0 \implies \Delta = 0$. Dominated convergence then proves $\lim_{\nu\to 0^+}\sum_{m=1}^{\infty} m^p C_{mm}^{(\nu)} = \sum_{m=1}^{\infty} m^p C_{mm}^{(0)}$. Finally, summing $\sum_{m=1}^{\infty} m^p \frac{x^{2m}}{m!} = \ee^{x^2}\sum_{k=1}^{p} S(p,k) x^{2k}$ cancels $\ee^{-x^2}$ identically in~\eqref{eq:exact_genfun}, giving
+\begin{align}
+    \sum_{m=1}^{\infty} m^p C_{mm}^{(0)}
+    &= 2 Q_0 (A_+ + A_-) \sum_{k=1}^{p} S(p,k)\int_0^{\infty} \ee^{-\lambda x} x^{2k}\,\dd x \nonumber\\
+    &= \frac{2 Q_0}{\omega_0}\sqrt{1+\frac{2D_{\mathrm{flip}}}{\gamma_\perp}}\sum_{k=1}^{p}\frac{S(p,k)\,(2k)!}{\lambda^{2k+1}} < \infty.
+\end{align}
+Dividing by $Q_0$ and writing $\lambda = \lambda_0\sqrt{a}$ yields~\eqref{eq:touchard_law} and~\eqref{eq:suppression_law}. Part~(4) follows directly from~\eqref{eq:chiral_anticomm} and $P^2=I$ (and in the doubled co-rotating frame, $(S-\ii\omega_p/2)P + P(S+\ii\omega_p/2) = SP + PS = 0$, so $AT+TA=0$ and $G^2 = A^2 - \gamma_1^2 I$).
+\end{proof}
+
+\subsection{Exact Free-Energy Partition Identity and Order-of-Limits Classification}
+
+\begin{theorem}[Conditional Finite-$\nu$ and Collisionless Free-Energy Partition Identity]
+\label{thm:partition}
+Consider a statistically stationary drift-kinetic ion distribution forced at $n \le M_F$ with $\lim_{N\to\infty}\Gamma_{N+1/2} = 0$, total ion collisional heating $Q_i := \varepsilon_{v,i} = \varepsilon_{v,i,\le m} + \varepsilon_{v,i,>m}$, and total perpendicular dissipation $\varepsilon_{\perp,i}$. Under the physical modeling identification assigning sub-gyroscale perpendicular cascade dissipation to electron heating ($Q_e^{\mathrm{mod}} := \varepsilon_{\perp,i}$, so $P_{\mathrm{inj}} = Q_i + Q_e^{\mathrm{mod}} > 0$ in steady state), for every Hermite shell $m \ge \max(M_F, m_{\min})$ satisfying the channel-finiteness hypothesis~\eqref{eq:pol_finite_hyp} and $0 < \Gamma_{m+1/2}^+ < \infty$:
+\begin{equation}
+    \frac{Q_i}{Q_i + Q_e^{\mathrm{mod}}}
+    = \frac{\varepsilon_{v,i,\le m} + \Gamma_{m+1/2}^{+}\left(1 - R_{m+1/2}\right) - \varepsilon_{\perp,i,>m}}{P_{\mathrm{inj}}}.
+    \label{eq:qi_qe_exact}
+\end{equation}
+Under the bounded low-order energy hypothesis of Theorem~\ref{thm:polarization}(2) together with a positive injection lower bound $\liminf_{\nu\to 0^+} P_{\mathrm{inj}} > 0$ (or directly $\lim_{\nu\to 0^+}\varepsilon_{v,i,\le m}/P_{\mathrm{inj}} = 0$), and assuming~\eqref{eq:pol_finite_hyp} and $0 < \Gamma_{m+1/2}^+ < \infty$ hold for all sufficiently small $\nu > 0$, we obtain the collisionless tail identity
+\begin{equation}
+    \lim_{\nu\to 0^+}\frac{Q_i}{Q_i + Q_e^{\mathrm{mod}}}
+    = \lim_{\nu\to 0^+}\frac{\Gamma_{m+1/2}^{+}\left(1 - R_{m+1/2}\right) - \varepsilon_{\perp,i,>m}}{P_{\mathrm{inj}}},
+    \label{eq:qi_qe_limit}
+\end{equation}
+whenever the limits exist.
+\end{theorem}
+
+\begin{proof}
+Immediate from $Q_i = \varepsilon_{v,i,\le m} + \varepsilon_{v,i,>m}$ and~\eqref{eq:steady_identity}--\eqref{eq:anomalous_identity}, noting that $\liminf_{\nu\to 0^+}P_{\mathrm{inj}} > 0$ ensures $\varepsilon_{v,i,\le m}/P_{\mathrm{inj}}\to 0$.
+\end{proof}
+
+\begin{remark}[Order-of-Limits Regime Classification]
+\label{rem:regimes}
+The exact Touchard law~\eqref{eq:touchard_law} clarifies a crucial order-of-limits distinction for asymptotic heating regimes:
+\begin{enumerate}
+    \item \emph{Zero spatial drainage ($\gamma_\perp = 0$):} $Q_i/(Q_i+Q_e^{\mathrm{mod}}) = 1$ identically for all $\nu > 0$ regardless of echo reflection $R_{m+1/2}$ (reflecting $O(1)$ anomalous velocity-space heating whenever $P_{\mathrm{inj}}$ is held fixed and positive as $\nu \to 0^+$).
+    \item \emph{Fixed uniform drainage ($\gamma_\perp > 0$) with $\nu \to 0^+$ taken first:} Both echo-free ($D_{\mathrm{flip}}=0$) and echo-active ($D_{\mathrm{flip}}>0$) hierarchies exhibit finite collisionless Hermite moments and exact $O(\nu)$ vanishing of $f_{\mathrm{coll}}$ as $\nu\to 0^+$. In this regime, echoes reduce the finite-$\nu$ heating coefficient by the exact finite-sum ratio~\eqref{eq:suppression_law} (scaling as $a^{-1}$ as $a = 1 + 2D_{\mathrm{flip}}/\gamma_\perp \to \infty$ at fixed $\gamma_\perp,\omega_0$, and as $a^{-p}$ across the weak-drainage window $\gamma_\perp \ll D_{\mathrm{flip}} \ll \omega_0^2/\gamma_\perp$), while shutting off echoes restores the larger echo-free finite-$\nu$ heating coefficient.
+    \item \emph{Joint collisionless/scale-selective limit ($\mu_\perp \to 0, \nu \to 0$):} In real 3D turbulence with scale-selective perpendicular hyperviscosity $\mu_\perp\kperp^{2q}$, the heating partition is controlled by the joint competition between the perpendicular cascade timescale $\tau_\perp$, the echo-slowed velocity-space transit timescale, and parallel-wavenumber broadening. (When independently forced kinetic electrons are evolved alongside ions on a shared RMHD potential as in Suite~D below, we report both the empirical selected-channel ratio $f_{i,\mathrm{sel}} := \varepsilon_{v,i}/(\varepsilon_{v,i}+\varepsilon_{\perp,i}+\varepsilon_{v,e})$ and the closed four-channel ratio $f_{i,\mathrm{all}} := \varepsilon_{v,i}/(\varepsilon_{v,i}+\varepsilon_{\perp,i}+\varepsilon_{v,e}+\varepsilon_{\perp,e})$, distinguishing both from the conditional single-species partition identity of Theorem~\ref{thm:partition}.)
+\end{enumerate}
+\end{remark}
+
+\section{Exact Theory Verification}
+\label{sec:exact_theory_num}
+
+We verified Theorems~\ref{thm:polarization}--\ref{thm:master} across two independent computational layers supplied in the companion archive: (i)~symbolic SymPy verification of the finite-dimensional algebraic identities (polarization flux split and parallelogram sum, discrete Hermite telescoping, triad phase factors, chiral anti-commutation $PS+SP=0$, Kraichnan parity reduction, trace conservation, and the massive Dirac--Hermite square identity), and (ii)~185 master-equation covariance records (183 distinct parameter tuples, as two reference points recur across sweeps) plus 3 Monte-Carlo SDE reference runs, checked across all 185 records and independently cross-checked via 12 stratified from-scratch sparse-LU Kronecker recomputations ($M \le 180$). Stationary second-moment existence and uniqueness of the general finite-$\tau_c$ Shapiro--Loginov system are assumed in Theorem~\ref{thm:master}, with the computed finite-truncation solutions corroborated by small linear residuals and independent sparse-LU solves.
+
+
+Solving~\eqref{eq:shapiro_loginov},~\eqref{eq:kraichnan_exact}, and the frozen Dirac--Hermite equation across 185 parameter records (183 distinct parameter tuples) with WKB-sized Hermite cutoffs $M \in [112, 440]$ achieves negligible terminal-shell energy across all 185 covariance records: $\max |E_{M-1}/E_0| = 2.87\times 10^{-9}$, null control $R_{21/2}(D_{\mathrm{flip}}=0) = 0.00609$ ($\alpha = 0.496$), maximum linear residual $1.39\times 10^{-12}$, maximum budget error $1.01\times 10^{-13}$, and maximum polarization identity error $2.78\times 10^{-14}$. Independently reconstructing unmasked polarization channels $\Gamma_{m+1/2}^{\pm} = \frac{1}{2}[\omega_0\sqrt{m+1}(E_m + E_{m+1}) \pm \Gamma_{m+1/2}]$ directly from stored $E_m$ and $\Gamma_{m+1/2}$ across all 185 records ($36{,}715$ total shells: $21{,}740$ resolved above the $10^{-11}\max\Gamma^+$ noise floor and $14{,}975$ below-floor tail shells) confirms zero resolved admissibility violations ($\min\Gamma^+ = -2.28\times 10^{-16}$, $\min\Gamma^- = -4.20\times 10^{-16}$, $\min\Gamma = -5.07\times 10^{-16}$, $\max R_{\mathrm{resolved}} = 0.99650 < 1$; note that the solver clips roundoff-scale negative tail diagonal energies $|E_m| < 10^{-14}E_0$ occurring in 40 records prior to archiving, without affecting resolved channels). Increasing the Hermite cutoff by $M \to M+32$ shifts $f_{\mathrm{coll}}$ by $\lesssim 10^{-14}$ on $p=2,3$ hypercollisional cases and by $1.00\times 10^{-10}$ ($\nu=10^{-5}$) and $1.40\times 10^{-11}$ ($\nu=10^{-6}$) on the slow-tail $p=1$ Lenard--Bernstein cases ($M=400\to 432$). An independent from-scratch sparse-LU Kronecker verifier recomputed a stratified 12-case subset ($M \le 180$, spanning Kraichnan, frozen, telegraph, wave-sweeping, and $\nu$-sweep regimes) agreeing with the archived covariance dataset to $\le 1.01\times 10^{-13}$ in $(f_{\mathrm{coll}}, \varepsilon_{\mathrm{coll}}, \varepsilon_\perp, R_{5/2}, R_{21/2})$, in addition to full budget, tail-decay, and flux-positivity checks across all 185 archived records. Three companion Monte-Carlo Crank--Nicolson SDE reference runs ($M=48$, exact tail $\le 3.38\times 10^{-5}$, 3,000 trajectories each, evolving the stationary-second-moment-equivalent balanced single-branch real-noise reduction and normalizing by $Q_0$) and an independent 600-trajectory SDE suite across 9 $(\tau_c,\omega_p)$ points (evolving both complex branches of~\eqref{eq:telegraph_sde} with identical $\nu_1 = \nu$ collisions and normalizing by measured dissipation) confirm~\eqref{eq:shapiro_loginov} directly from~\eqref{eq:telegraph_sde} to within $0.18\%\text{--}2.67\%$ in $f_{\mathrm{coll}}$ (and $\le 1.09\%$ relative error in $f_{\mathrm{coll}}$ across all 9 independent points, with maximum relative $R_{5/2}$ error $3.55\%$ at $\tau_c=1,\omega_p=1$).
+
+Figure~\ref{fig:exact_theory} displays the four headline quantitative results of Theorem~\ref{thm:master}:
+\begin{itemize}
+    \item \emph{Synergistic echo--drainage collapse [Fig.~\ref{fig:exact_theory}(a)]:} At $M=260$, $\nu=10^{-6}$, $p=3$, increasing $D_{\mathrm{flip}}/\omega_0$ from $0$ to $32$ maintains $f_{\mathrm{coll}} = 1.00000$ identically at $\gamma_\perp = 0$ (even as $R_{21/2}$ rises from $0.0061$ to $0.9866$), whereas at $\gamma_\perp = 0.05$ it suppresses $f_{\mathrm{coll}}$ by $2.43\times 10^4\times$ (from $0.45087$ down to $1.857\times 10^{-5}$, matching the exact $\nu=0$ Touchard prediction $c_{p=3}\nu = 1.875\times 10^{-5}$ to $0.94\%$!).
+    \item \emph{Weak-drainage non-monotonic echo-resonance dip and frozen Dirac--Hermite limit [Fig.~\ref{fig:exact_theory}(b)]:} Sweeping $\tau_c\omega_0 \in [0.005, 50]$ at $\gamma_\perp = 0.05$, $\nu = 5\times 10^{-4}$ ($p=2, M=128$) produces a clear non-monotonic minimum across all four tested amplitudes $\gamma_1/\omega_0 \in \{0.5, 1.0, 2.0, 4.0\}$: at $\gamma_1/\omega_0 = 2.0$, $f_{\mathrm{coll}}$ drops from $0.5742$ ($\tau_c = 0.005$) to a sampled minimum of $0.1438$ ($R_{5/2}=0.7369$) at $\tau_c\omega_0 = 0.75$, before climbing smoothly to $0.2624$ ($\tau_c=50$) and converging to the exact frozen Dirac--Hermite limit $0.2709$ ($R_{5/2}=0.5983$, tail $4.0\times 10^{-21}$); at $\gamma_1/\omega_0 = 4.0$, the sampled minimum $f_{\mathrm{coll}} = 0.04134$ ($\tau_c\omega_0 = 0.50$) is $3.74\times$ deeper than the exact frozen limit $0.15464$. We emphasize that this resonance minimum is a weak-drainage phenomenon ($\gamma_\perp \ll \gamma_1,\omega_0$): at $\gamma_\perp = 0$, $f_{\mathrm{coll}} \equiv 1$ for all $\tau_c$, and in the unswept ($\omega_p = 0$) strong-drainage regime ($\gamma_\perp \gtrsim \gamma_1$, e.g.\ $\gamma_\perp=\gamma_1=2, \omega_p=0$) $f_{\mathrm{coll}}$ decreases monotonically into the frozen limit without rebound (whereas strong wave sweeping $\omega_p \neq 0$ can reintroduce mild non-monotonicity even at larger drainage).
+    \item \emph{Operator-resolvent wave-sweeping detuning [Fig.~\ref{fig:exact_theory}(c)]:} Increasing $\omega_p/\omega_0$ from $0$ to $20$ at $\gamma_1=2$, $\tau_c=2$, $\gamma_\perp=0.05$ ($\nu=5\times 10^{-4}, M=112$) monotonically increases $f_{\mathrm{coll}}$ ($0.1703 \to 0.5932$) and reduces low-shell echo reflection ($R_{5/2}: 0.7151 \to 0.0587$; $R_{21/2}: 0.5159 \to 0.0281$; $R_{31/2}$ displays a small local uptick at $\omega_p=0.5$ from $0.4041$ to $0.4121$ before decaying to $0.0230$ at $\omega_p=20$, illustrating the non-scalar operator-resolvent structure of~\eqref{eq:shapiro_loginov}).
+    \item \emph{Exact $O(\nu)$ Touchard law and constant $R_\infty$ [Fig.~\ref{fig:exact_theory}(d)]:} Across five decades of $\nu \in [10^{-2}, 10^{-7}]$ ($p=3$) and four decades of Lenard--Bernstein collisions ($p=1$, $\nu \in [10^{-2}, 10^{-6}]$) at $D_{\mathrm{flip}} = 2$, $\gamma_\perp = 0$ sustains $f_{\mathrm{coll}} = 1.00000$, whereas $\gamma_\perp = 0.05$ approaches~\eqref{eq:touchard_law} and~\eqref{eq:exact_Rinf_limit}: at $p=1, \nu=10^{-6}$, $f_{\mathrm{coll}}/\nu = 49.365$ matches the exact closed-form value $4000/81 = 49.383$ to $0.04\%$, and $R_{256+1/2} = 0.79989$ at $M=400$ ($0.79962$ at $M=560$) approaches the exact $\nu=0$ limit $R_\infty = 4/5 = 0.80000$ within $0.05\%$. For cubic hypercollisions ($p=3$) at $D_{\mathrm{flip}}=2, \gamma_\perp=0.05$, finite-$\nu$ corrections remain substantial even at $\nu = 10^{-7}$ ($f_{\mathrm{coll}}/\nu = 18{,}693$, or $63.7\%$ of the asymptotic coefficient $c_3 = 29{,}340$), while at stronger echo diffusivity ($D_{\mathrm{flip}}=32, \gamma_\perp=0.05, \nu=10^{-6}$) $f_{\mathrm{coll}}/\nu = 18.57$ already matches $c_3 = 18.75$ within $0.94\%$.
+\end{itemize}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig1_exact_theory.pdf}
+    \caption{Numerical verification of Theorem~\ref{thm:master} from 185 exact covariance records (183 distinct parameter tuples; $\max |E_{M-1}/E_0| = 2.87\times 10^{-9}$, $\max$ budget error $1.01\times 10^{-13}$). (a)~Kraichnan synergistic echo--drainage collapse across $D_{\mathrm{flip}}/\omega_0$ and $\gamma_\perp$ ($M=260, \nu=10^{-6}, p=3$). (b)~Shapiro--Loginov weak-drainage non-monotonic echo-resonance dip converging smoothly to the $\tau_c=\infty$ frozen Dirac--Hermite limit (dashed lines; $\nu=5\times 10^{-4}, p=2, M=128$). (c)~Operator-resolvent wave-sweeping echo suppression and heating restoration across $\omega_p/\omega_0$ ($\gamma_1=2, \tau_c=2, \gamma_\perp=0.05$). (d)~Vanishing-collisionality limit over up to five decades in $\nu$ ($10^{-2}$ to $10^{-7}$): $O(1)$ anomalous heating at $\gamma_\perp = 0$ versus $O(\nu)$ Touchard scaling ($49.38\,\nu$ for $p=1$, dotted line) at $\gamma_\perp = 0.05$.}
+    \label{fig:exact_theory}
+\end{figure}
+
+\section{Direct Three-Dimensional Fourier--Hermite Turbulence Simulations}
+\label{sec:dns}
+
+\subsection{Governing Equations for All 3D DNS Suites and Exact Diagnostic Definitions}
+\label{sec:dns_methods}
+
+All 113 primary double-precision (\texttt{float64}/\texttt{complex128}) 3D pseudospectral simulations (Suites~A, B1, B2, C, D, and~E) integrate~\eqref{eq:dk_hierarchy} on a periodic box $[0, 2\pi]^3$ using an integrating-factor fourth-order Runge--Kutta (IF-RK4) scheme with exact exponential treatment of density-conserving collisional ($-\nu m^p$, $\nu_0=0, \nu_1=\nu$) and perpendicular ($-\mu_\perp\kperp^{2q}$ or $-\gamma_\perp$) damping and adaptive streaming CFL timestep $\Delta t \le 0.42/(k_{z,\max}\vth\sqrt{M})$ (up to $0.45$ in Suite~B2, reached at $M=896$). Exact suite-specific spatial and Hermite grids are: $24^2\times 16\times 192$ for Suites~A0--A2; $24^2\times 24\times 192$ for Suite~A3; $16^3\times 160$ for Suite~B1; $20^2\times 16\times 160$ for Suite~B2a; $16^2\times 12\times 128\text{--}896$ for Suites~B2b--B2c; $32^2\times 16\times 192$ with a $48^2\times 16\times 224$ refinement check for Suite~C1; $24^2\times 16\times 160$ for Suites~C2 and~D; and $20^2\times 16\times 192$ for Suite~E (with $24^2\times 16\times 192$ strict-dealiasing controls on A1 and E1). Stochastic white-in-time forcing is injected into $g_0$ on low wavenumbers ($1\le \kperp^2 \le 2, |k_z|=k_{z,0}$, typically $k_{z,0}=1$), and archived DNS data files store rounded diagnostic summaries (4--6 decimal places) and selected profiles averaged over the second portion of each finite-duration run ($t\in[t_{\mathrm{avg}}, t_{\mathrm{end}}]$): Suites~A, B2, C1, and~E report both heating and reflection half-window differences $\frac{1}{2}|X^{(1)} - X^{(2)}|$ between the first and second halves of the averaging window; Suite~B1 reports multi-seed ensemble standard errors of the mean for $f_{\mathrm{coll}}^{\mathrm{diss}}$ and $R_{\mathrm{mid}}$; and Suites~C2 and~D report ion reflection half-window differences. Note that Suites~A, B1, B2, C2, D, and~E apply $|k_j| \le N_j/3$ dealiasing (retaining the single $|k_j|=N_j/3$ shell on divisible-by-3 grids such as $24^2$, which permits quadratic aliases that break exact discrete shellwise skew-Hermiticity on broadband fields); Suite~C1 and dedicated strict-dealiasing controls (paired $24^2\times 16\times 192$ realizations on prescribed low-bandwidth A1 and E1, included in the companion archive) enforce strict $|k_j| < N_j/3$ dealiasing, where $R_{\mathrm{mid}}$, $\Gamma_{31/2}$, and $\alpha$ agree within $5\text{--}7\%$ (\texttt{A1}: $R_{\mathrm{mid}} = 0.2298$ vs.\ $0.2152$, $\alpha = 0.950$ vs.\ $0.968$; \texttt{E1}: $R_{\mathrm{mid}} = 0.2452$ vs.\ $0.2302$, $\alpha = 1.010$ vs.\ $1.037$), with the small $0.03\text{--}0.05$ shift in $f_{\mathrm{coll}}^{\mathrm{diss}}$ reflecting the absence of $\mu_\perp 8^4$ hyperviscosity on the removed $|k|=8$ shell. Because low-bandwidth A1/E1 controls and the algebraic polarization identity cannot bound broadband quadratic aliasing in Suites~C2 and~D, all broadband Suite~C2 and~D results are reported strictly as empirical finite-resolution channel ratios pending dedicated strict-dealiasing broadband sweeps.
+
+Two extended suites couple the drift-kinetic hierarchy to self-consistent 3D Alfv\'enic turbulence and kinetic electrons:
+\begin{itemize}
+    \item \emph{Suite~C2 (3D RMHD Els\"asser turbulence with cross-helicity imbalance):} The advecting potential $\phi = \frac{1}{2}(\zeta^+ + \zeta^-)$ is evolved self-consistently from the incompressible 3D Reduced MHD Els\"asser equations for $\bvec{z}^{\pm} = \hat{\bvec{z}}\times\nabla_\perp\zeta^{\pm}$ and vorticities $\omega^{\pm} = \nabla_\perp^2\zeta^{\pm}$:
+    \begin{equation}
+        \partial_t \omega^{\pm} \mp v_A \partial_z \omega^{\pm} + \hat{\bvec{z}}\cdot\nabla\times\left[(\bvec{z}^{\mp}\cdot\nabla_\perp)\bvec{z}^{\pm}\right]
+        = -\nu_{\mathrm{rmhd}}\kperp^{2q}\omega^{\pm} - \mu_{\mathrm{drag}}\omega^{\pm} + F^{\pm},
+        \label{eq:rmhd_elsasser}
+    \end{equation}
+    driven isotropically in $1\le \kperp^2\le 4, 1\le |k_z|\le 2$ with power split $P^{\pm} = \frac{1}{2}(1\pm\sigma_c)P_{\mathrm{rmhd}}$, $\mu_{\mathrm{drag}}=0.25$, $\nu_{\mathrm{rmhd}}=5\times 10^{-4}$, $q=2$, and measured cross-helicity $\sigma_{c,\mathrm{meas}} = (E^+ - E^-)/(E^+ + E^-)$ where $E^{\pm} = \frac{1}{2}\sum_{\bvec{k}}\kperp^2|\zeta_{\bvec{k}}^{\pm}|^2$.
+    \item \emph{Suite~D (Shared-RMHD two-species ion + fast-electron drift-kinetics):} The RMHD potential $\phi$ from~\eqref{eq:rmhd_elsasser} simultaneously advects independently forced kinetic ions ($v_{\mathrm{th},i} = 1$, $\nu_i = 10^{-4}$) and faster kinetic electrons ($v_{\mathrm{th},e} = \mu_e v_{\mathrm{th},i}$ with $\mu_e \in \{4, 6\}$, scaling $\nu_e = 4\times 10^{-4}(\mu_e/4)$ so $\nu_e = 6\times 10^{-4}$ at $\mu_e=6$). Because the two species share the RMHD advecting field without kinetic interspecies electrostatic energy transfer, Suite~D isolates species-dependent echo reflection and parallel-streaming escape rather than solving a closed energy-conserving gyrokinetic ion--electron transfer system.
+\end{itemize}
+
+To avoid ambiguity in reporting 3D DNS diagnostics (distinct from the exact $\varepsilon_v + \varepsilon_\perp = Q_0$ steady-state solver of Section~\ref{sec:exact_theory_num}), we explicitly define every reported DNS observable:
+\begin{align}
+    f_{\mathrm{coll}}^{\mathrm{diss}} &:= \frac{\varepsilon_v}{\varepsilon_v + \varepsilon_\perp}, \qquad
+    R_{5/2} := \frac{\Gamma_{5/2}^{-}}{\Gamma_{5/2}^{+}}, \qquad
+    R_{\mathrm{mid}} := \frac{\sum_{m=6}^{29}\Gamma_{m+1/2}^{-}}{\sum_{m=6}^{29}\Gamma_{m+1/2}^{+}}, \label{eq:dns_diags}\\
+    f_{i,\mathrm{sel}} &:= \frac{\varepsilon_{v,i}}{\varepsilon_{v,i} + \varepsilon_{\perp,i} + \varepsilon_{v,e}}, \qquad
+    f_{i,\mathrm{all}} := \frac{\varepsilon_{v,i}}{\varepsilon_{v,i} + \varepsilon_{\perp,i} + \varepsilon_{v,e} + \varepsilon_{\perp,e}} \quad (\text{Suite D}), \qquad
+    \text{Tail ratio} := \frac{E_{M-1}}{E_1}, \label{eq:dns_diags2}
+\end{align}
+with unweighted finite-range spectral slope $\alpha$ fitted by ordinary least squares to $\log E_m$ vs.\ $\log m$ over $m \in [4, 24]$ in primary suites (and over $m \in [4, 20]$ in the independent CPU suite of Section~\ref{sec:indep_dns}; we emphasize that these finite-range unweighted slopes are empirical indicators distinct from the uniform $|\kpar|$-weighted asymptotic hypothesis~\eqref{eq:onsager_hyp} of Theorem~\ref{thm:polarization}(3)). (In Suite~D, we report both the selected-channel ratio $f_{i,\mathrm{sel}}$ and the closed four-channel ratio $f_{i,\mathrm{all}}$ including $\varepsilon_{\perp,e}$, distinguishing both from the conditional single-species partition identity of Theorem~\ref{thm:partition}. In the independent Strang+CN CPU suite of Section~\ref{sec:indep_dns}, $R_{\mathrm{win}}$ sums over $m \in [6, 25]$ and the tail ratio uses $E_{M-1}/\max_m E_m$.) Note that $f_{\mathrm{coll}}^{\mathrm{diss}} = 1$ identically whenever $\varepsilon_\perp = 0$, and finite-window runs exhibit residual startup storage and single-realization noise (e.g., linear A0 has an analytically expected transient dissipation fraction of $\approx 87.2\%$ over its averaging window, while the single archived stochastic realization measures $63.0\%$ of nominal injection, and undrained A2 exhibits a $0.33$ shell-budget imbalance at $m=5$); accordingly, our 3D DNS results are presented as finite-window quasi-stationary numerical observations complementing the exact infinite-time steady-state solutions of Section~\ref{sec:exact_theory_num}. Similarly, agreement of the algebraic identity~\eqref{eq:pol_split} ($\le 1.58\times 10^{-15}$ across all 113 primary runs) serves as an internal diagnostic consistency check rather than a substitute for resolution, dealiasing, and dual-integrator validation. All primary and independent simulation source codes (CPU and GPU) are included in the companion archive.
+
+\subsection{Primary 113-Case 3D IF-RK4 Production Results}
+\label{sec:primary_dns}
+
+Representative quantitative benchmarks across Suites~A--E are listed in Table~\ref{tab:gpu_primary} and plotted in Figures~\ref{fig:gpu_physics} and~\ref{fig:selfcons_twospecies}.
+
+\begin{table}[t]
+\centering
+\caption{Selected benchmarks from the 113-case primary double-precision 3D Fourier--Hermite IF-RK4 suite ($f_{\mathrm{coll}}^{\mathrm{diss}} = \varepsilon_v/(\varepsilon_v+\varepsilon_\perp)$, $R_{\mathrm{mid}}$ summed over $m\in[6,29]$, $\alpha$ fitted on $m\in[4,24]$, tail ratio $E_{M-1}/E_1$; all algebraic polarization checks $\le 1.58\times 10^{-15}$).}
+\label{tab:gpu_primary}
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Suite / Case & $u_{\mathrm{rms}}$ & $R_{5/2}$ ($m{=}2$) & $R_{\mathrm{mid}}$ & $f_{\mathrm{coll}}^{\mathrm{diss}}$ & $\alpha$ & Tail $E_{M-1}/E_1$ \\
+\midrule
+A0: Linear Landau null & $0.000$ & $0.0276$ & $0.0046$ & $0.9961$ & $0.558$ & $1.1\times 10^{-10}$ \\
+A1: $\phi_{\mathrm{3D}}=0.00$ (2D flute, $\mu_\perp=10^{-4}$) & $1.939$ & $0.0336$ & $0.0062$ & $0.2237$ & $1.003$ & $1.1\times 10^{-12}$ \\
+A1: $\phi_{\mathrm{3D}}=0.50$ (matched 3D) & $1.983$ & $0.2597$ & $0.1579$ & $0.3702$ & $1.014$ & $6.1\times 10^{-5}$ \\
+A1: $\phi_{\mathrm{3D}}=1.00$ (full 3D $p_z\neq 0$) & $2.017$ & $0.3055$ & $0.2151$ & $0.3924$ & $0.968$ & $6.8\times 10^{-5}$ \\
+A2: 2D flute ($\mu_\perp = 10^{-3}$) & $2.194$ & $0.0317$ & $0.0070$ & $0.0614$ & $1.411$ & $1.3\times 10^{-13}$ \\
+A2: 2D flute ($\mu_\perp = 10^{-5}$) & $1.962$ & $0.0267$ & $0.0043$ & $0.7550$ & $0.595$ & $4.9\times 10^{-11}$ \\
+A2: 2D flute ($\mu_\perp = 0$, Lagrangian inv.) & $1.941$ & $0.0233$ & $0.0041$ & $1.0000$ & $0.582$ & $9.1\times 10^{-11}$ \\
+B1c: Kraichnan $D_{\mathrm{eff}}=1,\ \tau_c=0.50$ & $1.414$ & $0.1186$ & $0.0437$ & $0.9368$ & $0.768$ & $8.1\times 10^{-4}$ \\
+B1c: Kraichnan $D_{\mathrm{eff}}=1,\ \tau_c=0.10$ & $3.162$ & $0.1590$ & $0.0830$ & $0.9169$ & $0.700$ & $9.6\times 10^{-4}$ \\
+B1c: Kraichnan $D_{\mathrm{eff}}=1,\ \tau_c=0.01$ & $10.000$ & $0.1791$ & $0.0754$ & $0.9166$ & $0.667$ & $1.2\times 10^{-3}$ \\
+B2b: $p=2,\ \nu=10^{-4}\ (M=256)$ & $1.987$ & $0.4316$ & $0.2995$ & $0.5929$ & $0.927$ & $3.6\times 10^{-8}$ \\
+B2b: $p=2,\ \nu=10^{-6}\ (M=896)$ & $2.031$ & $0.4390$ & $0.3925$ & $0.1369$ & $0.820$ & $1.1\times 10^{-5}$ \\
+B2c: LB $p=1,\ \nu=10^{-2}\ (M=512)$ & $1.995$ & $0.3315$ & $0.2051$ & $0.7432$ & $1.101$ & $1.0\times 10^{-12}$ \\
+B2c: Hyper $p=3,\ \nu=10^{-8}\ (M=512)$ & $1.955$ & $0.4540$ & $0.3865$ & $0.1807$ & $0.777$ & $1.0\times 10^{-4}$ \\
+E1: 3D OU $\tau_c=0.01$ ($u_{\mathrm{rms}}=2.5$) & $2.476$ & $0.1042$ & $0.0458$ & $0.4646$ & $0.807$ & $2.9\times 10^{-5}$ \\
+E1: 3D OU $\tau_c=1.0$ (sampled min) & $2.511$ & $0.3507$ & $0.2620$ & $0.2981$ & $0.961$ & $4.1\times 10^{-5}$ \\
+E1: 3D frozen $\tau_c=\infty$ (3-seed mean) & $2.500$ & $0.3524$ & $0.2667$ & $0.3208$ & $0.947$ & $4.6\times 10^{-5}$ \\
+E3: Wave sweeping $v_p/\vth = 0$ & $2.510$ & $0.3582$ & $0.2616$ & $0.3062$ & $0.964$ & $4.9\times 10^{-5}$ \\
+E3: Wave sweeping $v_p/\vth = 8$ ($4.7\times$ drop) & $2.523$ & $0.0783$ & $0.0554$ & $0.3765$ & $0.900$ & $8.1\times 10^{-6}$ \\
+C1: Self-consistent 3D DK ($A=0.5$) & $0.194$ & $0.0399$ & $0.0084$ & $0.9924$ & $0.604$ & $8.1\times 10^{-7}$ \\
+C1: Self-consistent 3D DK ($A=3.0$, $32^2$) & $1.862$ & $0.3736$ & $0.1837$ & $0.2440$ & $1.335$ & $1.1\times 10^{-5}$ \\
+C1: Self-consistent 3D DK ($A=3.0$, $48^2$) & $1.726$ & $0.3722$ & $0.1696$ & $0.2248$ & $1.346$ & $8.5\times 10^{-7}$ \\
+C1: Self-consistent 3D DK ($A=6.0$) & $3.307$ & $0.4248$ & $0.2444$ & $0.0805$ & $1.528$ & $3.1\times 10^{-6}$ \\
+C2: Self-cons.\ 3D RMHD ($\sigma_{c,\mathrm{meas}}=0.04$) & $1.218$ & $0.2433$ & $0.1295$ & $0.5170$ & $0.922$ & $6.2\times 10^{-4}$ \\
+C2: Self-cons.\ 3D RMHD ($\sigma_{c,\mathrm{meas}}=1.00$) & $1.321$ & $0.1913$ & $0.1166$ & $0.5603$ & $0.751$ & $3.9\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Triad Selection Rule, 2D Flute No-Echo Theorem, and Uniform-Drainage Comparison}
+Direct operator-level checks on complex fields inside 3D turbulence (Suite~E) confirm Theorem~\ref{thm:selection} to machine precision ($\widetilde{\mathcal{N}}^{\mathrm{same}}$ skew-Hermiticity error $1.99\times 10^{-18}$; parity-swap identity~\eqref{eq:flip_swaps} error $1.92\times 10^{-15}$). Sweeping the prescribed velocity-variance fraction $\phi_{\mathrm{3D}} \in [0, 1]$ placed in $p_z \neq 0$ 3D eddies (which mediate both same-sign and sign-flipping transfers, versus pure $p_z=0$ 2D flute eddies at $\phi_{\mathrm{3D}}=0$) at matched $u_{\mathrm{rms}} \approx 2.0$ and $\tau_c = 1.0$ [Suite~A1, Fig.~\ref{fig:selfcons_twospecies}(a)] drives a $35\times$ monotonic jump in $R_{\mathrm{mid}}$ ($0.0062 \to 0.2151$). Simultaneously, $f_{\mathrm{coll}}^{\mathrm{diss}}$ increases from $0.2237$ ($\phi_{\mathrm{3D}}=0$) to $0.3924$ ($\phi_{\mathrm{3D}}=1$), a behavior plausibly interpretable as reduced perpendicular cascade drainage ($\varepsilon_\perp$) combined with 3D parallel-wavenumber broadening ($|k_z| > k_{z,0}$), though archived diagnostics record integrated dissipation rates without $k_z$-resolved transfer budgets. Sweeping $\mu_\perp$ from $10^{-3}$ down to $0$ in pure 2D flute turbulence at $u_{\mathrm{rms}} \approx 2.0$ [Suite~A2, inset of Fig.~\ref{fig:selfcons_twospecies}(a)] keeps $R_{\mathrm{mid}}$ pinned at its linear baseline ($0.0040\text{--}0.0070$) across every decade while $f_{\mathrm{coll}}^{\mathrm{diss}}$ rises monotonically from $0.0614$ to $1.0000$ at $\mu_\perp = 0$ (tail $9.14\times 10^{-11}$, slope $\alpha = 0.582$), verifying Theorem~\ref{thm:selection}(3) and cleanly separating non-echo perpendicular cascade drainage from echo reflection. In the matched-streaming bandwidth sweep (Suite~A3, $|p_z| \le K_{\parallel,\phi}=2$), moving forcing from $k_{z,0}=1$ to $5$ reduces $R_{5/2}$ overall from $0.2506$ to $0.1815$ (with a minor non-monotonic wiggle $0.2256 \to 0.2313$ between $k_{z,0}=2$ and $3$), consistent with multi-step same-sign $k_z$-cascade leakage into $|k_z| \le K_{\parallel,\phi}$ at $u_{\mathrm{rms}} \approx 2.0$.
+
+\subsubsection{Kraichnan Scaling, Collisional High-\texorpdfstring{$m$}{m} Decay, 3D \texorpdfstring{$\tau_c$}{tau\_c} Trend, and Wave Sweeping}
+\begin{enumerate}
+    \item \emph{3D Kraichnan scaling convergence (Suite~B1c):} Holding $D_{\mathrm{eff}} = A^2\tau_c = 1.0$ fixed across all four tested correlation times $\tau_c \in \{0.5, 0.1, 0.025, 0.01\}$ ($u_{\mathrm{rms}}: 1.414 \to 10.000$) shifts $R_{\mathrm{mid}}$ from the finite-$\tau_c$ value $0.0437$ ($\tau_c=0.5$, $f_{\mathrm{coll}}^{\mathrm{diss}}=0.9368$) onto a small-$\tau_c$ plateau $R_{\mathrm{mid}} \in [0.0710, 0.0830]$ and $f_{\mathrm{coll}}^{\mathrm{diss}} \in [0.9166, 0.9269]$ for $\tau_c \le 0.1$, qualitatively illustrating the Kraichnan scaling limit of Theorem~\ref{thm:master}(2) in a 3D multi-mode setting.
+    \item \emph{Multi-decade $\nu$ scaling and three-operator comparison [Suite~B2, Fig.~\ref{fig:gpu_physics}(b)]:} Across four decades of $p=2$ hypercollisions ($\nu = 10^{-2}\text{--}10^{-6}$, $M = 128\text{--}896$), Lenard--Bernstein collisions ($p=1$, $\nu = 10^{-2}$, $M=512$), and four decades of cubic hypercollisions ($p=3$, $\nu = 10^{-4}\text{--}10^{-8}$, $M=512$), the lowest-collisionality runs exhibit comparable intermediate-shell net fluxes at $m=5$ ($\Gamma_{11/2} = 0.0897$ for $p=1$, $0.0886$ for $p=2$, $0.0851$ for $p=3$) and $m=15$ ($\Gamma_{31/2} = 0.0641, 0.0698, 0.0720$), before diverging at $m=30$ ($\Gamma_{61/2} = 0.0385$ for $p=1$ vs.\ $0.0562\text{--}0.0578$ for $p=2,3$) where Lenard--Bernstein damping is already active. (In the $M=896$ run, $\Gamma_{11/2} = 0.0886$ exceeds total measured dissipation $0.0720$, indicating residual finite-window storage at extreme $M$.) Consistent with Theorem~\ref{thm:master}(3a) (which proves constant $R_\infty > 0$ at $\nu=0$ for $D_{\mathrm{flip}}>0$), the high-$m$ decay of $R_{m+1/2}$ from $0.453$ to $0.205$ across $m=1\text{--}256$ at $M=896$ is compatible with finite-collisionality hyperdiffusive damping ($\nu m^p$) entering at high $m$, broadband 3D parallel-mode scattering, and finite propagation time / incomplete equilibration at extreme $M$.
+    \item \emph{Sampled 3D $\tau_c$ non-monotonic trend and uncertainty [Suites~B2a \& E1, Fig.~\ref{fig:gpu_physics}(a)]:} In the 20-point 2D $(\tau_c, A)$ OU map (at $A=4$, $f_{\mathrm{coll}}^{\mathrm{diss}}$ dips to $0.3423$ at $\tau_c=0.5$ before reaching $0.3993$ at $\tau_c=8$) and the matched-innovation $u_{\mathrm{rms}} \approx 2.5$ sweep (Suite~E1: single-seed $f_{\mathrm{coll}}^{\mathrm{diss}}$ drops from $0.4646$ at $\tau_c=0.01$ to $0.2981$ at $\tau_c=1.0$, then sits at a three-seed mean of $0.3096$ at $\tau_c=20$ and $0.3208 \pm 0.0103$ sample SD across three frozen $\tau_c=\infty$ realizations), the sampled 3D curve exhibits a non-monotonic trend qualitatively consistent with the projected-model resonance dip of Fig.~\ref{fig:exact_theory}(b). Crucially, however, this 3D rebound ($\Delta f_{\mathrm{coll}}^{\mathrm{diss}} = 0.0227$) is modest relative to finite-sample realization scatter: the finite-$\tau_c \le 5$ points use single realizations, one $\tau_c=20$ realization yields $0.2904$ (with innovation-normalized $u_{\mathrm{rms}} \in [2.27, 2.89]$ across the three $\tau_c=20$ seeds), an illustrative $95\%$ Student $t$-interval for the three-seed frozen mean alone has half-width $\pm 0.0256$, and the independent CPU telegraph sweep of Section~\ref{sec:indep_dns} decreases monotonically ($0.8619 \to 0.6296$) over its tested range without rebounding. Thus, whereas the projected Shapiro--Loginov equations establish the weak-drainage resonance minimum conclusively, the 3D Suite~E1 data demonstrate a consistent sampled non-monotonic trend rather than a statistically separated confirmation of a 3D resonance mechanism.
+    \item \emph{2D flute invariance versus 3D uniform-drainage comparison [Suite~E2, Fig.~\ref{fig:gpu_physics}(d)]:} At $\mu_\perp = 0$ and uniform linear drainage $\gamma_\perp \in \{0, 0.02, 0.05, 0.15\}$, 2D flute advection ($u_{\mathrm{rms}}=2.5$, $R_{\mathrm{mid}} \approx 0.005$) matches linear Landau heating closely ($f_{\mathrm{coll}}^{\mathrm{diss}} = 1.000, 0.715, 0.463, 0.129$ vs.\ linear $1.000, 0.755, 0.451, 0.125$). In 3D at $\gamma_\perp = 0$, strong echoes ($R_{5/2}=0.5185$) yield $f_{\mathrm{coll}}^{\mathrm{diss}}=1.0000$; at uniform $\gamma_\perp=0.15$ and $\mu_\perp=0$, 3D advection lifts $f_{\mathrm{coll}}^{\mathrm{diss}}$ to $0.2028 > 0.1289$ despite strong echo reflection ($R_{\mathrm{mid}} \approx 0.26$). As an interpretation consistent with multi-$k_z$ coupling (since Suite~E2 archives Hermite profiles and integrated dissipation rates without $k_z$-resolved transfer budgets), 3D scattering into higher $|k_z| > k_{z,0}$ modes can accelerate parallel streaming, indicating in this tested regime that scale-selective perpendicular cascade dissipation ($\mu_\perp\kperp^{2q}$) is important for net 3D fluidization relative to 2D advection.
+    \item \emph{3D propagating wave-sweeping detuning [Suite~E3, Fig.~\ref{fig:gpu_physics}(c)]:} Sweeping the phase speed $v_p/\vth = 0 \to 8$ of a real-valued propagating 3D potential at matched $u_{\mathrm{rms}} \approx 2.5$ collapses $R_{\mathrm{mid}}$ by $4.7\times$ ($0.2616 \to 0.0554$; $R_{5/2}: 0.3582 \to 0.0783$) and lifts $f_{\mathrm{coll}}^{\mathrm{diss}}$ from $0.3062$ to $0.3765$.
+\end{enumerate}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig2_gpu_physics.pdf}
+    \caption{Direct double-precision 3D Fourier--Hermite turbulence simulations (Suites~B2 and~E). (a)~2D $(\tau_c, A)$ OU phase map and matched-innovation $u_{\mathrm{rms}}\approx 2.5$ sweep illustrating a sampled non-monotonic $\tau_c$ trend qualitatively consistent with Fig.~\ref{fig:exact_theory}(b) alongside finite-sample seed scatter (shaded band: $\pm 1$ sample SD across 3 frozen seeds). (b)~High-$m$ collisional echo decay $R_{m+1/2}(m)$ across $m=1\text{--}256$ up to $M=896$ for $p=1,2,3$ collision operators versus the linear-baseline 2D flute control (zero nonlinear sign-flipping coupling, with finite-order $R_{m+1/2}$ decreasing from $0.050$ to $0.0012$). (c)~3D propagating wave-sweeping detuning collapsing $R_{\mathrm{mid}}$ by $4.7\times$ and restoring kinetic heating. (d)~2D flute invariance versus 3D uniform-drainage heating under $\gamma_\perp$ at $\mu_\perp=0$.}
+    \label{fig:gpu_physics}
+\end{figure}
+
+\subsubsection{Self-Consistent 3D Drift-Kinetics, 3D RMHD Imbalance, and Empirical Two-Species Channel Ratios}
+In fully self-consistent 3D drift-kinetic turbulence [Suite~C1, Fig.~\ref{fig:selfcons_twospecies}(c)], including the exact $-\delta_{m,1}\ii\kpar\vth\tau_{\mathrm{eff}}(\bvec{k}_\perp)g_{0,\bvec{k}}$ field-response term with $\tau_{\mathrm{eff}}(\bvec{k}_\perp)=A/(1+0.25\kperp^2)$, weighted electrostatic energy $E_0^{\mathrm{sc}}$ and dissipation $\varepsilon_{\perp,0}^{\mathrm{sc}}$, and strict $|k_j|<N_j/3$ dealiasing, increasing $A = 0.5 \to 6.0$ amplifies self-consistent echoes by an order of magnitude ($R_{5/2}: 0.0399 \to 0.4248$, $R_{\mathrm{mid}}: 0.0084 \to 0.2444$), steepens the finite-range power-law fit over $m \in [4, 24]$ to $\alpha = 1.528$ (well above the Theorem~\ref{thm:polarization}(3) roughness threshold $\alpha = 1/2$, and intermediate between the linear Landau $m^{-1/2}$ cascade and the asymptotic $m^{-2}$ integrated fluidization spectrum predicted by Schekochihin et al.~\cite{Schekochihin2016}, \S\S4.5--5; by comparison, Adkins and Schekochihin~\cite{AdkinsSchekochihin2018} obtained $m^{-3/2}$ in a distinct stochastic-advection Vlasov model), and cuts $f_{\mathrm{coll}}^{\mathrm{diss}}$ from $0.9924$ (half-window diff $0.0006$) to $0.0805$ (half-window diff $0.0068$; $92.0\%$ fluidization). Grid refinement at $A=3.0$ from $32^2\times 16\times 192$ to $48^2\times 16\times 224$ yields closely consistent $R_{5/2}$ ($0.3722$ vs.\ $0.3736$), $\alpha$ ($1.346$ vs.\ $1.335$), and $f_{\mathrm{coll}}^{\mathrm{diss}}$ ($0.2248$, half-window diff $0.0328$, vs.\ $0.2440$, half-window diff $0.0160$; $u_{\mathrm{rms}}$ shifts by $7.3\%$ from $1.862$ to $1.726$ and $R_{\mathrm{mid}}$ by $7.7\%$ from $0.1837$ to $0.1696$, tail $8.45\times 10^{-7}$). In self-consistent 3D RMHD turbulence (Suite~C2, $v_A/\vth=1.5$, empirical finite-resolution $|k_j|\le N_j/3$ discretization), raising $\sigma_{c,\mathrm{meas}}$ from $0.043$ to $1.000$ lowers $R_{5/2}$ ($0.2433 \to 0.1913$) and lifts $f_{\mathrm{coll},i}^{\mathrm{diss}}$ ($0.5170 \to 0.5603$).
+
+In shared-RMHD two-species simulations [Suite~D, Fig.~\ref{fig:selfcons_twospecies}(d), empirical finite-resolution $|k_j|\le N_j/3$ channel ratios without interspecies kinetic energy transfer], faster electrons ($\mu_e \in \{4,6\}$) consistently exhibit weak echo reflection ($R_e = 0.0253\text{--}0.0913$, $f_{\mathrm{coll},e}^{\mathrm{diss}} = 0.853\text{--}0.982$) whereas ions exhibit $1.8\times$ to $5.3\times$ stronger reflection ($R_i = 0.0624\text{--}0.1969$, $f_{\mathrm{coll},i}^{\mathrm{diss}} = 0.249\text{--}0.765$; $R_i/R_e = 1.79$ in low-$\beta$ D4, $2.90$ in balanced D1, and $5.29$ in $\mu_e=6$ D8). Doubling $v_A/v_{\mathrm{th},i} = 1.5 \to 3.0$ (D1 $\to$ D4) halves ion echo reflection ($0.1212 \to 0.0624$) and raises both the selected-channel ratio $f_{i,\mathrm{sel}}$ ($0.2687 \to 0.3885$, $+45\%$) and the closed four-channel ratio $f_{i,\mathrm{all}}$ ($0.2622 \to 0.3818$, $+46\%$); stronger drive (D6) depresses $f_{i,\mathrm{sel}}$ to $0.1412$ ($f_{i,\mathrm{all}} = 0.1324$), while D7 reaches $f_{i,\mathrm{sel}} = 0.1296$ ($f_{i,\mathrm{all}} = 0.1197$). Under fixed-power imbalanced RMHD driving (D2/D5/D7), saturated $u_{\mathrm{rms}}$ rises by $+11\%$ to $+22\%$ ($1.268 \to 1.402$ in D1$\to$D2; $1.214 \to 1.478$ in D4$\to$D5); while this amplitude increase is plausibly interpretable as weakened counter-propagating RMHD cascade damping partially offsetting wave-sweeping detuning, Suite~D archives only integrated channel ratios without RMHD transfer decompositions isolating those competing effects. When $u_{\mathrm{rms}}$ is held matched in controlled prescribed wave-sweeping tests (Section~\ref{sec:indep_dns}), pure sweeping cuts $R_i$ by $2.38\times$ and raises $f_{i,\mathrm{sel}}$ by $+43\%$.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{fig3_selfcons_twospecies.pdf}
+    \caption{Triad selection rule, cross-model robustness check, self-consistent 3D turbulence, and two-species echo asymmetry. (a)~Suite~A1 $35\times$ monotonic jump in $R_{\mathrm{mid}}$ ($m\in[6,29]$) across $\phi_{\mathrm{3D}}\in[0,1]$; inset: Suite~A2 2D flute $\mu_\perp \to 0$ recovery ($R_{\mathrm{mid}} \approx 0.005$, $f_{\mathrm{coll}}^{\mathrm{diss}} \to 1.0000$). (b)~Cross-model / cross-integrator 3D robustness comparison between primary IF-RK4 and independent Strang-splitting Crank--Nicolson across the sampled $\tau_c$ sweep. (c)~Fully self-consistent 3D drift-kinetic fluidization (Suite~C1, exact $m=1$ field response and strict $<N/3$ dealiasing) with $48^2\times 16\times 224$ grid-refinement check. (d)~Empirical two-species 3D ion vs.\ fast-electron echo asymmetry and selected-channel ratio $f_{i,\mathrm{sel}}$ (Suite~D).}
+    \label{fig:selfcons_twospecies}
+\end{figure}
+
+\subsection{Independent Strang-Splitting Crank--Nicolson Verification (CPU and GPU)}
+\label{sec:indep_dns}
+
+To test robustness across distinct numerical schemes, an independent double-precision 3D Fourier--Hermite solver (written from scratch with zero shared source code) was built using symmetric Strang splitting: a unitary Crank--Nicolson (Cayley) Thomas tridiagonal update for linear parallel Hermite streaming (unconditionally A-stable with zero streaming CFL, verified Cayley unitarity error $\le 1.7\times 10^{-16}$), exact exponential damping (with $\nu_0=\nu_1=0$ on both the CPU and GPU suites), and $2/3$-dealiased RK4 $\bvec{E}\times\bvec{B}$ advection. Both the 20-case CPU benchmark suite (Table~\ref{tab:indep_3d}) and the 10-case GPU cross-model robustness script are supplied in the companion archive (all 30 cases satisfy~\eqref{eq:pol_split} to $(2.9\text{--}5.3)\times 10^{-16}$):
+\begin{itemize}
+    \item \emph{2D Flute No-Echo Theorem and $52.5\times$ 3D Jump:} At $\mu_\perp=0$ ($u_{\mathrm{rms}}=1.991$), the 2D flute run closely reproduces the linear Landau null ($R_{5/2}=0.0272$ vs.\ $0.0268$, $R_{\mathrm{win}}=0.0049$ vs.\ $0.0049$, $f_{\mathrm{coll}}^{\mathrm{diss}}=1.0000$, slope $-0.52$). Adding $\mu_\perp=10^{-4}$ drains $40.0\%$ spatially ($f_{\mathrm{coll}}^{\mathrm{diss}}=0.5999$) with linear-baseline reflection $R_{\mathrm{win}}=0.0048$; activating 3D sign-flipping triads at matched $u_{\mathrm{rms}}=1.907$ jumps $R_{\mathrm{win}}$ by $52.5\times$ to $0.2520$ ($R_{5/2}=0.3671$, $f_{\mathrm{coll}}^{\mathrm{diss}}=0.6640$, interpretable as 3D $k_z$-broadening offsetting perpendicular drainage at moderate $\mu_\perp$).
+    \item \emph{Cross-Model / Cross-Integrator GPU Robustness Check:} As an independent robustness check rather than a parameter-identical integrator-error benchmark (using forced band $1\le \kperp^2\le 4$, $\nu_1=0$, per-step $u_{\mathrm{rms}}=2.5$ renormalization, $\Delta t=0.01$, and $t\in[7,20]$), the Strang+CN GPU solver exhibits a qualitatively similar sampled non-monotonic $\tau_c$ trend [$f_{\mathrm{coll}}^{\mathrm{diss}} = 0.4558\ (\tau_c=0.02) \to 0.3247\ (0.2) \to 0.2908\ (1.0) \to 0.2937\ (4.0) \to 0.3220\ (\tau_c=\infty)$, tracking primary IF-RK4's $0.3208\pm 0.0103$ SD, Fig.~\ref{fig:selfcons_twospecies}(b)]. Across $(\nu=10^{-4}, M=256)$ vs.\ $(\nu=10^{-5}, M=512)$, intermediate flux $\Gamma_{31/2}$ stays steady ($0.63715$ vs.\ $0.63667$). In controlled matched-$u_{\mathrm{rms}}$ two-species runs ($v_{\mathrm{th},i}=1, v_{\mathrm{th},e}=4$), 2D flute yields linear-baseline reflection in both species ($R_i=0.0058, R_e=0.0045$); balanced 3D turbulence produces $2.35\times$ stronger ion echoes ($R_i=0.2413, f_{\mathrm{coll},i}^{\mathrm{diss}}=0.3183$) than electrons ($R_e=0.1028, f_{\mathrm{coll},e}^{\mathrm{diss}}=0.8695$, $f_{i,\mathrm{sel}}=0.1654$); and unidirectional sweeping ($v_p=6$) cuts $R_i$ by $2.38\times$ ($0.2413 \to 0.1012$), lifting $f_{\mathrm{coll},i}^{\mathrm{diss}}$ by $+54\%$ ($0.3183 \to 0.4914$) and $f_{i,\mathrm{sel}}$ by $+43\%$ ($0.1654 \to 0.2368$).
+    \item \emph{Graded Bandwidth Barrier and $99.1\%$ Self-Consistent Fluidization:} For $|p_z|\le K_{\parallel,\phi}=2$, shifting $k_{z,0}=1 \to 4$ lowers $R_{5/2}$ monotonically ($0.4182 \to 0.3210$) and raises $f_{\mathrm{coll}}^{\mathrm{diss}}$ ($0.6260 \to 0.7482$); Lenard--Bernstein collisions ($p=1$) align closely with $p=2$ hypercollisions; and strong self-consistent 3D drift-kinetics (with exact $(1+\tau_{\mathrm{qn}})$ electrostatic weighting on $m=0$ energy, dissipation, and injection) reaches $R_{5/2}=0.7757$, $R_{\mathrm{win}}=0.6475$, and $f_{\mathrm{coll}}^{\mathrm{diss}}=0.0089$ ($99.1\%$ perpendicular share of measured dissipation, with measured $\varepsilon_\perp/P_{\mathrm{inj}} = 76.1\%$ due to finite-window storage/numerical losses over the run; finite-range $m\in[4,20]$ slope $-1.81$, tail $2.0\times 10^{-9}$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Selected benchmarks from the 20-case independent double-precision 3D Strang-splitting Crank--Nicolson CPU suite (unitarity error $\le 1.7\times 10^{-16}$, $R_{\mathrm{win}}$ summed over $m\in[6,25]$, polarization identity error $(2.9\text{--}5.3)\times 10^{-16}$ across all runs).}
+\label{tab:indep_3d}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Case & $u_{\mathrm{rms}}$ & $R_{5/2}$ ($m{=}2$) & $R_{\mathrm{win}}$ & $f_{\mathrm{coll}}^{\mathrm{diss}}$ & Pol.\ ID Err \\
+\midrule
+Linear Landau null & $0.000$ & $0.0268$ & $0.0049$ & $0.9910$ & $5.0\times 10^{-16}$ \\
+2D flute ($\mu_\perp = 0$) & $1.991$ & $0.0272$ & $0.0049$ & $1.0000$ & $4.4\times 10^{-16}$ \\
+2D flute ($\mu_\perp = 10^{-4}$) & $1.997$ & $0.0274$ & $0.0048$ & $0.5999$ & $4.7\times 10^{-16}$ \\
+Matched 3D OU ($\tau_c=1$) & $1.907$ & $0.3671$ & $0.2520$ & $0.6640$ & $4.2\times 10^{-16}$ \\
+Bandwidth $k_{z,0}=1$ ($K_{\parallel,\phi}=2$) & $2.451$ & $0.4182$ & $0.3066$ & $0.6260$ & $4.3\times 10^{-16}$ \\
+Bandwidth $k_{z,0}=4$ ($K_{\parallel,\phi}=2$) & $2.374$ & $0.3210$ & $0.2420$ & $0.7482$ & $3.9\times 10^{-16}$ \\
+Propagating $v_A=0$ (unidir.) & $2.583$ & $0.4210$ & $0.3042$ & $0.6092$ & $3.9\times 10^{-16}$ \\
+Propagating $v_A=3$ (balanced) & $2.488$ & $0.3985$ & $0.2669$ & $0.6332$ & $4.1\times 10^{-16}$ \\
+Propagating $v_A=3$ (unidir.\ imb.) & $2.365$ & $0.3436$ & $0.2066$ & $0.6610$ & $4.1\times 10^{-16}$ \\
+Lenard--Bernstein ($p=1,\nu=5\times 10^{-3}$) & $1.982$ & $0.3327$ & $0.2253$ & $0.6954$ & $4.8\times 10^{-16}$ \\
+3D Self-consistent DK (weak) & $13.728$ & $0.6448$ & $0.4596$ & $0.0285$ & $3.4\times 10^{-16}$ \\
+3D Self-consistent DK (strong) & $39.222$ & $0.7757$ & $0.6475$ & $0.0089$ & $2.9\times 10^{-16}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion, Scope, Limitations, and Open Problems}
+\label{sec:discussion}
+
+Our analytical and numerical results sharpen three central physical principles of collisionless plasma turbulence. First, Theorem~\ref{thm:selection} separates genuine stochastic plasma echoes (driven directly by $\kpar$-sign-flipping triads carrying $P=(-1)^m$, or indirectly via composite two-step $+k\to 0\to -k$ transfers through the separated $\qpar=0$ flute channel) from non-echo perpendicular cascade drainage: 2D flute advection with finite $\mu_\perp$ reduces $f_{\mathrm{coll}}^{\mathrm{diss}}$ dramatically while keeping $R_{\mathrm{mid}}$ at its linear baseline. Second, the exact closed-form $\nu=0$ Kraichnan solution of Theorem~\ref{thm:master}(3) proves a constant asymptotic reflection $R_\infty$ (strictly positive for every $D_{\mathrm{flip}}>0$), an exact stretched-exponential tail $\ee^{-\lambda\sqrt{m}}$ with $\lambda = 2\sqrt{\gamma_\perp(\gamma_\perp+2D_{\mathrm{flip}})}/\omega_0$, and---via uniform-in-$\nu$ tail contraction---the exact Touchard $O(\nu)$ suppression ratio~\eqref{eq:suppression_law} (exact $a^{-1}$ for $p=1$, asymptotic $a^{-1}$ as $a\to\infty$ for all positive integers $p$, and $a^{-p}$ in the intermediate weak-drainage window $\gamma_\perp \ll D_{\mathrm{flip}} \ll \omega_0^2/\gamma_\perp$), clarifying precisely how echoes and spatial drainage act synergistically. Third, the weak-drainage $\tau_c$ echo-resonance dip (established unambiguously in the exact projected Shapiro--Loginov model, with a qualitatively consistent sampled non-monotonic trend in 3D simulations pending larger multi-seed ensembles) and operator-resolvent wave-sweeping detuning illustrate how turbulent correlation times and propagating waves modulate parallel echo trapping alongside the generalized-helicity barrier~\cite{Meyrand2021,Adkins2025}.
+
+\subsection{Scope and Limitations}
+The derivations in Sections~\ref{sec:governing}--\ref{sec:theorems} apply specifically to the magnetized drift-kinetic $\bvec{E}\times\bvec{B}$ hierarchy~\eqref{eq:dk_hierarchy} with periodic boundary conditions and Maxwellian equilibrium background. They do \emph{not} directly cover electrostatic Vlasov--Poisson turbulence (where the velocity-gradient nonlinearity $-(q/m)\bvec{E}\cdot\nabla_{\bvec{v}}g$ couples adjacent Hermite shells $m-1\leftrightarrow m$~\cite{ParkerDellar2015}, breaking the per-shell skew-Hermiticity of $\mathcal{N}$), full finite-Larmor-radius (FLR) Bessel-kernel gyrokinetics ($\kperp\rho_i \gtrsim 1$), electromagnetic magnetic-flutter nonlinearities ($\delta B_\perp\cdot\nabla$), or unforced decaying Gevrey-regularity regimes~\cite{MouhotVillani2011,Chaturvedi2023,Ionescu2024,Bedrossian2025}. Moreover, Theorem~\ref{thm:master} solves an explicitly projected two-mode ($\pm k_0$) stochastic pair rather than the full coupled periodic $\kpar$-ladder, Theorem~\ref{thm:partition} is a conditional budget identity rather than a first-principles determination of physical ion--electron heating, and our primary 3D DNS tail ratios (up to $1.3\times 10^{-3}$ in finite-$\tau_c$ telegraph runs, while the independent CPU suite reaches $2.17\times 10^{-3}$ under its $E_{M-1}/\max_m E_m$ normalization), finite averaging windows, single-seed finite-$\tau_c$ samples, and inclusive $|k_j|\le N_j/3$ broadband discretizations in Suites~C2 and~D leave strictly dealiased multi-seed broadband gyrokinetic convergence tests for future work.
+
+\subsection{Open Problems}
+
+\paragraph{Open Question 6.1 (Full Coupled Periodic $\kpar$-Ladder Shapiro--Loginov Solution).}
+Extending the exact dichotomous-Markov closure~\eqref{eq:shapiro_loginov} and the generating-function reduction~\eqref{eq:exact_genfun}--\eqref{eq:exact_rho_ode} from the projected $\pm k_0$ pair to an infinite periodic parallel-wavenumber ladder $\kpar \in \mathbb{Z} k_0$ with broadband potential spectrum $|\phi_{\bvec{p}}|^2 \propto |\ppar|^{-\beta}$ remains open and would determine analytically how multi-step same-sign $\kpar$-cascades modify the exact asymptotic reflection $R_\infty$ and stretched-exponential exponent $\lambda$.
+
+\paragraph{Conjecture 6.2 (Joint Double-Dissipation Scaling in Self-Consistent 3D Gyrokinetics).}
+In fully self-consistent 3D gyrokinetic turbulence in the joint vanishing-dissipation limit $\nu\to 0^+, \mu_\perp\to 0^+$ at fixed ion-to-electron mass ratio and finite $\kperp\rho_i$, we conjecture that the asymptotic ion heating fraction $Q_i/(Q_i+Q_e)$ remains strictly positive whenever propagating wave-sweeping detuning exceeds the nonlinear sign-flipping turnover rate ($\omega_p\tau_c \gtrsim 1$), whereas balanced critically balanced turbulence ($\gamma_1\tau_c \sim 1, \omega_p\tau_c \ll 1$) routes the dominant fraction of free energy to sub-gyroscale electron dissipation.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{Onsager1949}
+L.~Onsager, ``Statistical hydrodynamics,'' \emph{Il Nuovo Cimento} \textbf{6} (Suppl.~2), 279--287 (1949), \href{https://doi.org/10.1007/BF02780991}{doi:10.1007/BF02780991}
+
+\bibitem{ShapiroLoginov1978}
+V.~E.~Shapiro and V.~M.~Loginov, ``Formulae of differentiation and their use for solving stochastic equations,'' \emph{Physica A} \textbf{91}, 563--574 (1978), \href{https://doi.org/10.1016/0378-4371(78)90198-x}{doi:10.1016/0378-4371(78)90198-x}
+
+\bibitem{MouhotVillani2011}
+C.~Mouhot and C.~Villani, ``On Landau damping,'' \emph{Acta Mathematica} \textbf{207}, 29--201 (2011), \href{https://doi.org/10.1007/s11511-011-0068-9}{doi:10.1007/s11511-011-0068-9}
+
+\bibitem{Kanekar2015}
+A.~Kanekar, A.~A.~Schekochihin, W.~Dorland, and N.~F.~Loureiro, ``Fluctuation-dissipation relations for a plasma-kinetic Langevin equation,'' \emph{J.~Plasma Phys.} \textbf{81}, 305810104 (2015), \href{https://doi.org/10.1017/s0022377814000622}{doi:10.1017/s0022377814000622}
+
+\bibitem{ParkerDellar2015}
+J.~T.~Parker and P.~J.~Dellar, ``Fourier--Hermite spectral representation for the Vlasov--Poisson system in the weakly collisional limit,'' \emph{J.~Plasma Phys.} \textbf{81}, 305810203 (2015), \href{https://doi.org/10.1017/s0022377814001287}{doi:10.1017/s0022377814001287}
+
+\bibitem{Schekochihin2016}
+A.~A.~Schekochihin, J.~T.~Parker, E.~G.~Highcock, P.~J.~Dellar, W.~Dorland, and G.~W.~Hammett, ``Phase mixing versus nonlinear advection in drift-kinetic plasma turbulence,'' \emph{J.~Plasma Phys.} \textbf{82}, 905820212 (2016), \href{https://doi.org/10.1017/s0022377816000374}{doi:10.1017/s0022377816000374}
+
+\bibitem{Parker2016}
+J.~T.~Parker, E.~G.~Highcock, A.~A.~Schekochihin, and P.~J.~Dellar, ``Suppression of phase mixing in drift-kinetic plasma turbulence,'' \emph{Phys.~Plasmas} \textbf{23}, 070703 (2016), \href{https://doi.org/10.1063/1.4958954}{doi:10.1063/1.4958954}
+
+\bibitem{DrivasEyink2017}
+T.~D.~Drivas and G.~L.~Eyink, ``A Lagrangian fluctuation--dissipation relation for scalar turbulence. Part~I. Flows with no bounding walls,'' \emph{J.~Fluid Mech.} \textbf{829}, 153--189 (2017), \href{https://doi.org/10.1017/jfm.2017.567}{doi:10.1017/jfm.2017.567}
+
+\bibitem{Eyink2018}
+G.~L.~Eyink, ``Cascades and dissipative anomalies in nearly collisionless plasma turbulence,'' \emph{Phys.~Rev.~X} \textbf{8}, 041020 (2018), \href{https://doi.org/10.1103/PhysRevX.8.041020}{doi:10.1103/PhysRevX.8.041020}
+
+\bibitem{AdkinsSchekochihin2018}
+T.~Adkins and A.~A.~Schekochihin, ``A solvable model of Vlasov-kinetic plasma turbulence in Fourier--Hermite phase space,'' \emph{J.~Plasma Phys.} \textbf{84}, 905840107 (2018), \href{https://doi.org/10.1017/s0022377818000089}{doi:10.1017/s0022377818000089}
+
+\bibitem{Kawazura2019}
+Y.~Kawazura, M.~Barnes, and A.~A.~Schekochihin, ``Thermal disequilibration of ions and electrons by collisionless plasma turbulence,'' \emph{Proc.~Natl.~Acad.~Sci.~USA} \textbf{116}, 771--776 (2019), \href{https://doi.org/10.1073/pnas.1812491116}{doi:10.1073/pnas.1812491116}
+
+\bibitem{Meyrand2019}
+R.~Meyrand, A.~Kanekar, W.~Dorland, and A.~A.~Schekochihin, ``Fluidization of collisionless plasma turbulence,'' \emph{Proc.~Natl.~Acad.~Sci.~USA} \textbf{116}, 1185--1194 (2019), \href{https://doi.org/10.1073/pnas.1813913116}{doi:10.1073/pnas.1813913116}
+
+\bibitem{Meyrand2021}
+R.~Meyrand, J.~Squire, A.~A.~Schekochihin, and W.~Dorland, ``On the violation of the zeroth law of turbulence in space plasmas,'' \emph{J.~Plasma Phys.} \textbf{87}, 535870301 (2021), \href{https://doi.org/10.1017/s0022377821000489}{doi:10.1017/s0022377821000489}
+
+\bibitem{Zhou2023}
+M.~Zhou, Z.~Liu, and N.~F.~Loureiro, ``Electron heating in kinetic-Alfv\'en-wave turbulence,'' \emph{Proc.~Natl.~Acad.~Sci.~USA} \textbf{120}, e2220927120 (2023), \href{https://doi.org/10.1073/pnas.2220927120}{doi:10.1073/pnas.2220927120}
+
+\bibitem{Chaturvedi2023}
+S.~Chaturvedi, J.~Luk, and T.~T.~Nguyen, ``The Vlasov--Poisson--Landau system in the weakly collisional regime,'' \emph{J.~Amer.~Math.~Soc.} \textbf{36}, 1103--1189 (2023), \href{https://doi.org/10.1090/jams/1014}{doi:10.1090/jams/1014}
+
+\bibitem{Nastac2024}
+M.~L.~Nastac, R.~J.~Ewart, W.~Sengupta, A.~A.~Schekochihin, M.~Barnes, and W.~Dorland, ``Phase-space entropy cascade and irreversibility of stochastic heating in nearly collisionless plasma turbulence,'' \emph{Phys.~Rev.~E} \textbf{109}, 065210 (2024), \href{https://doi.org/10.1103/physreve.109.065210}{doi:10.1103/physreve.109.065210}
+
+\bibitem{Ionescu2024}
+A.~D.~Ionescu, B.~Pausader, X.~Wang, and K.~Widmayer, ``Nonlinear Landau damping and wave operators in sharp Gevrey spaces,'' arXiv:2405.04473 (2024), \href{https://doi.org/10.48550/arXiv.2405.04473}{doi:10.48550/arXiv.2405.04473}
+
+\bibitem{Adkins2025}
+T.~Adkins, R.~Meyrand, and J.~Squire, ``Turbulent heating in collisionless low-$\beta$ plasmas: imbalance, Landau damping, and electron--ion energy partition,'' \emph{Astrophys.~J.} (2025), \href{https://doi.org/10.3847/1538-4357/ade9b0}{doi:10.3847/1538-4357/ade9b0}
+
+\bibitem{Nastac2025}
+M.~L.~Nastac, R.~J.~Ewart, J.~Juno, M.~Barnes, and A.~A.~Schekochihin, ``Universal fluctuation spectrum of Vlasov--Poisson turbulence,'' arXiv:2503.17278 (2025), \href{https://doi.org/10.48550/arXiv.2503.17278}{doi:10.48550/arXiv.2503.17278}
+
+\bibitem{Bedrossian2025}
+J.~Bedrossian, W.~Zhao, and R.~Zi, ``Weak collision effect on Landau damping for the Vlasov--Poisson--Fokker--Planck system,'' \emph{J.~Stat.~Phys.} (2026), \href{https://doi.org/10.1007/s10955-025-03563-1}{doi:10.1007/s10955-025-03563-1}
+
+\end{thebibliography}
+
+\end{document}
