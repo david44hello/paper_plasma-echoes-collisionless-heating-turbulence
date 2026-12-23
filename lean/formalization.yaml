@@ -1,0 +1,334 @@
+version: v0.4
+project:
+  name: >-
+    Plasma echoes and collisionless heating in magnetized turbulence
+  description: >-
+    Compared theorems on the forced, weakly collisional drift-kinetic hierarchy for the Fourier-Hermite
+    coefficients of a magnetized plasma, and on its projected two-mode model with telegraph noise. The solutions
+    of the hierarchy are statistically stationary and have finite energy on every shell and absolutely convergent
+    flux sums; CLAIM_MAP.tsv names every condition of each theorem. (1) If the sum over k of |k_par|
+    <|g_(m,k)|^2> is finite on two adjacent shells, the Hermite flux between them is the difference of a forward
+    and a backward channel. Let nu >= 0, let no shell above M_F be forced, let no flux escape at m -> infinity,
+    and let m >= M_F, with m >= 1 unless tau = 0. If the channels at m are finite with Gamma^+ > 0, the
+    dissipation above the shell m is Gamma^+ (1 - R). The collisional heating vanishes as nu -> 0+ if the
+    low-order energy stays bounded and, uniformly in nu, the sum over k of |k_par| <|g_(m,k)|^2> is at most C
+    m^(-alpha) with alpha > 1/2 for all shells from one on. (2) The parity operator anticommutes with phase
+    mixing. For absolutely convergent brackets, triads that change the sign of k_par exchange the channels. Let
+    tau = 0, mu_perp = 0, nu > 0 and k_par != 0, and let the force be white in time with a finite perpendicular
+    trace, and the free energy at k_par finite. Then a passive flute flow of any strength changes neither the
+    covariance nor the reflection ratio at k_par, so it makes no echoes. Above the parallel bandwidth of the
+    potential there is no direct echo. (3) The constants of the two-mode model are admissible if omega_0, Q_0 >
+    0, gamma_perp, nu >= 0, gamma_perp + nu > 0, p >= 1, M >= 1, and M >= 2 if gamma_perp = 0. For admissible
+    constants, white noises that are uncorrelated between the two branches, and a solution of finite energy with
+    stationary second moments, also those weighted with the telegraph noise, the covariances C_+, C_- and K satisfy
+    closed equations at every correlation time. In the
+    white-noise limit, for gamma_perp > 0, D_flip >= 0 and all shells, the collisionless covariance has a closed
+    form, with its limit reflection ratio, its large-m spectrum, the small-nu heating law and the exact
+    suppression by echoes. On all shells a frozen eddy with gamma_1 > 0 opens a spectral gap. (4) Under the
+    conditions of the balance in (1), for a force that is a function plus white noise with convergent injection
+    sums, and for tau != 0 with one more finite moment of the potential, the injected power is the sum of
+    collisional heating and perpendicular dissipation. If it is positive and the channels at m are finite with
+    Gamma^+ > 0, the partition identity holds at finite nu. It holds in the limit nu -> 0+, too, if the heating
+    of the low shells is a vanishing part of the injected power, or if the low-order energy stays bounded and
+    the injected power stays above a positive number. No result of others is a hypothesis.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [physics.plasm-ph, math-ph]
+  msc2020: [82D10, 76X05, 76F25, 60H10]
+sources:
+- title: "Plasma Echoes Suppress Collisionless Heating in Magnetized Turbulence"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25456573"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25456573
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026. The formalization covers all parts of Theorems 3.1 to 3.4, except for
+    three side remarks that WHAT_TO_READ.md lists, and the equality in law in Theorem 3.3 (1) through
+    its consequences for the covariances C_+, C_- and K.
+- title: "Phase mixing versus nonlinear advection in drift-kinetic plasma turbulence"
+  authors: [A. A. Schekochihin, J. T. Parker, E. G. Highcock, P. J. Dellar, W. Dorland, G. W. Hammett]
+  id: "10.1017/S0022377816000374"
+  type: paper
+  location: https://doi.org/10.1017/S0022377816000374
+  relationship: background
+  note: >-
+    J. Plasma Phys. 82 (2016), 905820212. The hierarchy, the rotated variables and the forward and
+    backward channels.
+related_formalizations: []
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: PlasmaEchoesChallenge
+  solution_module: PlasmaEchoesSolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Plasma echoes and collisionless heating in magnetized turbulence
+  abstract: >-
+    Machine-checked proofs of all parts of the four theorems of the source paper, except for three
+    side remarks that WHAT_TO_READ.md lists, and the equality in law in Theorem 3.3 (1) through its
+    consequences for the covariances C_+, C_- and K: polarization flux identities and a velocity-space Onsager criterion for the drift-kinetic hierarchy, the parity
+    structure of the triads with the theorem that a passive flute flow makes no echoes, the closed
+    second-moment equations of a two-mode model, at positive drainage with their exact collisionless
+    solution and the heating law at small collision frequency, a spectral gap for the frozen eddy
+    with gamma_1 > 0, and the free-energy partition identity. The theorems about the hierarchy are
+    for solutions with finite energy sum_k <|g_(m,k)|^2> on every shell, absolutely convergent flux
+    sums and a potential with finite sum of |p_perp|^2 |phi_p| in the mean, weighted with the energy
+    of each shell. No result of others is assumed.
+status:
+  scope: >-
+    The 50 compared theorems are the proved parts of Theorems 3.1 to 3.4 of the paper: the flux
+    identities, the tail balance and the roughness criterion; the parity structure of the triads,
+    the closed equation of the column covariance, the no-echo theorem, the pull-back and the
+    bandwidth barrier; the closed equations of the two-mode model, the white-noise limit, the
+    solutions on all shells, the closed form, the heating law and the spectral gap with the
+    resolvent; the power balance and the partition identity with its limit under both hypotheses.
+    Two parts have another form than the print. The equality in law in Theorem 3.3 (1) stands
+    through its consequences for the covariances C_+, C_- and K. The pull-back of Theorem 3.2 (3) consists of
+    three separate theorems, and that the flow at each time is an invertible area-preserving map
+    is an assumption, as in the paper. Not formalized are three side remarks that no theorem uses, that U Q
+    U^dagger differs from Q in general (Theorem 3.2 (3)) and the two on indirect echoes (Theorem 3.2 (2) and
+    (4)), and the simulations of the paper with their remarks. That stationary solutions exist for a given force
+    is not proved, and the paper does not claim it. The library also proves the sharpness of the spectral gap and
+    explicit solutions that satisfy the hypotheses, which are not compared.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    White noise is treated through its increments, without stochastic integrals. Theorem 3.2 (3) is
+    proved in Fourier space without the Lagrangian flow; the pull-back in physical space is proved
+    separately, for a differentiable solution and a force that is a function. The equality in law in Theorem 3.3 (1) is replaced by its consequences
+    for the covariances C_+, C_- and K. The theorems about the hierarchy name three regularity conditions that
+    the first version of the paper leaves unsaid, uniqueness is for solutions of finite total energy,
+    and in Theorem 3.4 shell 0 carries the weight 1 + tau_eff. CLAIM_MAP.tsv lists the conditions of
+    each theorem.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: PlasmaEchoes
+  statements:
+  - source: "Theorem 3.1 (1): sum of the channels. For every random field, in [0, infinity]."
+    lean: PlasmaEchoes.Plasma.channel_add_channel
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.1 (1): the flux as a difference of the channels. For adjacent shells with finite sum of |k_par| <|g|^2>."
+    lean: PlasmaEchoes.Plasma.flux_eq_channel_sub
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.1 (2): steady tail balance. For solutions with finite energy sum_k <|g_(m,k)|^2> on every shell, absolutely convergent flux sums, and sum_p |p_perp|^2 |phi_p| times the energy of each shell finite in the mean on bounded time intervals. nu >= 0, no force above shell M_F, no upper flux. For m >= max(M_F, m_min). Convergence of both sums is part of the conclusion."
+    lean: PlasmaEchoes.Plasma.Stationary.tail_balance
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.1 (2): the balance with the reflection ratio. For solutions with finite energy sum_k <|g_(m,k)|^2> on every shell, absolutely convergent flux sums, and sum_p |p_perp|^2 |phi_p| times the energy of each shell finite in the mean on bounded time intervals. nu >= 0, no force above shell M_F, no upper flux. For m >= max(M_F, m_min), finite channels at m. The form with R is for Gamma^+ > 0."
+    lean: PlasmaEchoes.Plasma.Stationary.tail_balance_reflection
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.1 (2): anomalous dissipation. For solutions with finite energy sum_k <|g_(m,k)|^2> on every shell, absolutely convergent flux sums, and sum_p |p_perp|^2 |phi_p| times the energy of each shell finite in the mean on bounded time intervals. nu >= 0, no force above shell M_F, no upper flux. nu -> 0+ along any filter, bounded low-order energy (without the weight on shell 0), m >= max(M_F, m_min). If one of the limits exists, so does the other. The form with Gamma^+ - Gamma^- is for finite channels."
+    lean: PlasmaEchoes.Plasma.Stationary.anomalous_dissipation
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.1 (3): velocity-space Onsager criterion. For solutions with finite energy sum_k <|g_(m,k)|^2> on every shell, absolutely convergent flux sums, and sum_p |p_perp|^2 |phi_p| times the energy of each shell finite in the mean on bounded time intervals. nu >= 0, no force above shell M_F, no upper flux. nu -> 0+, bounded low-order energy (without the weight on shell 0) and the uniform bound with alpha > 1/2 from a shell m_0 >= max(M_F, m_min, 1) on."
+    lean: PlasmaEchoes.Plasma.Stationary.onsager_criterion
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.1 (3): an anomaly needs a failure of the bound. The contraposition. Conditions of the criterion, with low-order energy (without the weight on shell 0) bounded for every m. For every alpha > 1/2, every constant and every starting shell m_0 >= max(M_F, m_min, 1)."
+    lean: PlasmaEchoes.Plasma.Stationary.anomaly_needs_roughness
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (1): chiral anticommutation. Entry by entry, on all sequences. The Hermitian symmetry on square summable sequences."
+    lean: PlasmaEchoes.Plasma.chiral_anticommutation
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): three classes of triads. For k_par != 0 and an absolutely convergent bracket."
+    lean: PlasmaEchoes.Plasma.triad_split
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (2): action on the polarization components. For absolutely convergent brackets."
+    lean: PlasmaEchoes.Plasma.triad_sectors
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): no conversion by a flute flow. For k_par != 0 and every mu_perp >= 0. The statement on the components is for absolutely convergent brackets."
+    lean: PlasmaEchoes.Plasma.flute_no_conversion
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): the closed equation of the column covariance. For solutions with finite energy sum_k <|g_(m,k)|^2> on every shell, absolutely convergent flux sums, and sum_p |p_perp|^2 |phi_p| finite in the mean, alone on [0, 1] and times the energy of each shell on bounded time intervals. tau_eff = 0, potential with p_par = 0 only, white-in-time force whose increments are independent of the past of flow, field and force together, finite perpendicular trace of Q at k_par. Stationary form of the equation, for every mu_perp >= 0, with the perpendicular loss as an extra term."
+    lean: PlasmaEchoes.Plasma.Stationary.flute_column
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): the closed equation in time. tau_eff = 0, potential with p_par = 0 only, white-in-time force whose increments are independent of the past of flow, field and force together, finite perpendicular trace of Q at k_par. mu_perp = 0, integrated over [0, T] for T >= 0, without stationarity. Energy of each shell bounded on bounded time intervals, sum_p |p_perp|^2 |phi_p| finite in the mean, alone and with the energy of each shell."
+    lean: PlasmaEchoes.Plasma.PassiveEvolution.column_evolution
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): the energies and fluxes of the linear 1D problem. For solutions with finite energy sum_k <|g_(m,k)|^2> on every shell, absolutely convergent flux sums, and sum_p |p_perp|^2 |phi_p| finite in the mean, alone on [0, 1] and times the energy of each shell on bounded time intervals. tau_eff = 0, potential with p_par = 0 only, white-in-time force whose increments are independent of the past of flow, field and force together, finite perpendicular trace of Q at k_par. mu_perp = 0, nu > 0, k_par != 0, finite total free energy at k_par. Compared with any square-summable solution of the linear covariance equation."
+    lean: PlasmaEchoes.Plasma.Stationary.flute_linear
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): the linear covariance equation has at most one solution of finite energy. For nu > 0 and k_par != 0, among the square-summable matrices, for every right-hand side."
+    lean: PlasmaEchoes.Plasma.landau_unique
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): the no-echo theorem. For solutions with finite energy sum_k <|g_(m,k)|^2> on every shell, absolutely convergent flux sums, and sum_p |p_perp|^2 |phi_p| finite in the mean, alone on [0, 1] and times the energy of each shell on bounded time intervals. tau_eff = 0, potential with p_par = 0 only, white-in-time force whose increments are independent of the past of flow, field and force together, finite perpendicular trace of Q at k_par. mu_perp = 0, nu > 0, k_par != 0, finite total free energy at k_par. Compares two stationary solutions with the same trace of Q. The reflection ratios where the forward channel is positive."
+    lean: PlasmaEchoes.Plasma.Stationary.flute_no_echo
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): f_coll = 1 when collisions are the only sink. For solutions with finite energy sum_k <|g_(m,k)|^2> on every shell, absolutely convergent flux sums, and sum_p |p_perp|^2 |phi_p| finite in the mean, alone on [0, 1] and times the energy of each shell on bounded time intervals. nu >= 0, no force above shell M_F, no upper flux. Force: a function, in each mode square integrable over the time interval [0, 1] and the realizations, plus white noise, with convergent injection sums. For tau_eff > 0 also a finite mean of (sum_p |p_perp|^2 |phi_p|)^2 (1 + energy of shell 0). P_inj > 0. The second half is for every mu_perp >= 0."
+    lean: PlasmaEchoes.Plasma.Stationary.collisional_fraction
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): the pull-back removes the advection. In physical space, mu_perp = 0, tau_eff = 0, for a differentiable solution, a potential that is differentiable in space, the trajectories of the drift velocity in the plane, and a force that is a function. White noise is treated directly in flute_column."
+    lean: PlasmaEchoes.Plasma.pullback_landau
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): the pull-back is unitary and keeps the trace. For every invertible measure-preserving map and, for the trace, every trace-class operator. That the flow at each time is such a map is an assumption, as in the paper."
+    lean: PlasmaEchoes.Plasma.pullback_unitary
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (3): the covariance of the pulled-back source. For every unitary operator, so for one realization of the flow."
+    lean: PlasmaEchoes.Plasma.covariance_conjugate
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.2 (4): bandwidth barrier. As printed."
+    lean: PlasmaEchoes.Plasma.bandwidth_barrier
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (1): closed equations at finite correlation time. For admissible constants (omega_0, Q_0 > 0, gamma_perp, nu >= 0, gamma_perp + nu > 0, p >= 1, M >= 1, M >= 2 if gamma_perp = 0), rate 1/tau_c >= 0 and every solution of the two-mode system with stationary second moments, also those weighted with xi, finite energy, and white noises that are uncorrelated between the two branches, also for the frozen eddy."
+    lean: PlasmaEchoes.Ladder.shapiroLoginov_closure
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3: the branch covariances C_+ and C_- and the weighted cross-covariance K are unique. Any two solutions with the same admissible constants (listed at shapiroLoginov_closure), rate 1/tau_c >= 0, stationary second moments, also those weighted with xi, finite energy, and white noises that are uncorrelated between the two branches, also for the frozen eddy. Nothing is said about the other second moments: the two branches without xi, one branch with xi, products without a conjugate."
+    lean: PlasmaEchoes.Ladder.second_moments_unique
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (2): the white-noise equation on a truncation. Existence and uniqueness for admissible constants (listed at shapiroLoginov_closure), finite M and D_flip >= 0."
+    lean: PlasmaEchoes.Ladder.kraichnan_finite
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (2): the finite-time system on a truncation. For admissible constants (listed at shapiroLoginov_closure), finite M and D_0 >= 0, existence and uniqueness for every correlation time > 0, among pairs with C Hermitian."
+    lean: PlasmaEchoes.Ladder.shapiroLoginov_finite
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (2): the white-noise limit. Admissible constants, M finite, D_0 >= 0 and Omega fixed."
+    lean: PlasmaEchoes.Ladder.kraichnan_limit
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (2): the echo operator entry by entry. As printed."
+    lean: PlasmaEchoes.Ladder.echo_entries
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (2): elimination of the odd entries. For admissible constants, D_flip >= 0 and every truncation, finite or not."
+    lean: PlasmaEchoes.Ladder.kraichnan_iff_reduced
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (2): the reduced operator. Admissible constants, D_flip >= 0, M finite, M >= 2 if gamma_perp = 0. On the matrices with even entries only: symmetric, positive definite, each value depends on at most nine entries."
+    lean: PlasmaEchoes.Ladder.reduced_symmetric_posDef
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3): the kinetic equation has one integrable solution. omega_0, gamma_perp > 0, D_flip >= 0. In the sense of distributions."
+    lean: PlasmaEchoes.kineticDensity_unique
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3): the closed form. Admissible constants with nu = 0, so gamma_perp > 0, D_flip >= 0, all shells."
+    lean: PlasmaEchoes.Ladder.closedForm_solves
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3a): the limit of the reflection ratio. nu = 0, omega_0, gamma_perp, Q_0 > 0, D_flip >= 0, all shells."
+    lean: PlasmaEchoes.Ladder.reflection_limit
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3b): the large-m spectrum. nu = 0, omega_0, gamma_perp, Q_0 > 0, D_flip >= 0."
+    lean: PlasmaEchoes.spectrum_asymptotics
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3c): the heating law. All shells, omega_0, gamma_perp, Q_0 > 0, D_flip >= 0, every integer p >= 1, for the family of covariance solutions. It exists and is unique by kraichnan_all_shells."
+    lean: PlasmaEchoes.Ladder.heating_law
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3c): existence and uniqueness on all shells. Admissible constants, so gamma_perp + nu > 0, and D_flip >= 0. Uniqueness among the square-summable solutions."
+    lean: PlasmaEchoes.Ladder.kraichnan_all_shells
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3c): the tail contraction. For admissible constants, covariance solutions and m >= 1. Uniform in nu and M."
+    lean: PlasmaEchoes.Ladder.tail_contraction
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3c): the stretched-exponential envelope. For admissible constants with gamma_perp > 0 and covariance solutions. Uniform in nu and M."
+    lean: PlasmaEchoes.Ladder.tail_envelope
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3c): the suppression ratio. For omega_0, gamma_perp > 0, D_flip >= 0 and every integer p >= 1, with the case p = 1."
+    lean: PlasmaEchoes.suppression_ratio
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3c): strong echoes. a -> infinity at fixed gamma_perp, omega_0 > 0 and p >= 1."
+    lean: PlasmaEchoes.suppression_strong_echo
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3c): the weak-drainage window. For p >= 1, along any family of positive omega_0, gamma, D with D/gamma -> infinity and D gamma/omega_0^2 -> 0: the ratio times a^p tends to 1."
+    lean: PlasmaEchoes.suppression_window
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (3c): f_coll = 1 without drainage. Admissible constants (listed at shapiroLoginov_closure) with gamma_perp = 0, so nu > 0 and M >= 2, every D_flip >= 0, for covariance solutions of finite trace."
+    lean: PlasmaEchoes.Ladder.collisionalFraction_eq_one
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (4): the square identities. On all sequences, for both generators."
+    lean: PlasmaEchoes.Ladder.generator_sq
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (4): the spectral gap. All shells, omega_0 > 0, gamma_1 >= 0, maximal domain in l^2: every z off the imaginary axis or with |Im z| < gamma_1 is in the resolvent set."
+    lean: PlasmaEchoes.Ladder.spectral_gap
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (4): the frozen covariance. Admissible constants, correlation time infinity, omega_p = 0, for solutions with stationary second moments, also those weighted with xi, finite energy, and white noises that are uncorrelated between the two branches. C_+ is unique among the square-summable matrices inside the truncation."
+    lean: PlasmaEchoes.Ladder.frozen_covariance
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (4): the cross-covariance as a resolvent. For admissible constants and solutions with stationary second moments, also those weighted with xi, finite energy, and white noises that are uncorrelated between the two branches, correlation time finite and > 0. The operator has a bounded inverse by resolvent."
+    lean: PlasmaEchoes.Ladder.cross_eq_resolvent
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.3 (4): the inverse on the square-summable matrices. For admissible constants, a finite correlation time > 0 and matrices inside the truncation. Norm at most the correlation time."
+    lean: PlasmaEchoes.Ladder.resolvent
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.4: P_inj = Q_i + Q_e. For solutions with finite energy sum_k <|g_(m,k)|^2> on every shell, absolutely convergent flux sums, and sum_p |p_perp|^2 |phi_p| finite in the mean, alone on [0, 1] and times the energy of each shell on bounded time intervals. nu >= 0, no force above shell M_F, no upper flux. Force: a function, in each mode square integrable over the time interval [0, 1] and the realizations, plus white noise, with convergent injection sums. For tau_eff > 0 also a finite mean of (sum_p |p_perp|^2 |phi_p|)^2 (1 + energy of shell 0). P_inj is defined by the force. Weight 1 + tau_eff on shell 0."
+    lean: PlasmaEchoes.Plasma.Stationary.power_balance
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.4: the partition identity. For solutions with finite energy sum_k <|g_(m,k)|^2> on every shell, absolutely convergent flux sums, and sum_p |p_perp|^2 |phi_p| finite in the mean, alone on [0, 1] and times the energy of each shell on bounded time intervals. nu >= 0, no force above shell M_F, no upper flux. Force: a function, in each mode square integrable over the time interval [0, 1] and the realizations, plus white noise, with convergent injection sums. For tau_eff > 0 also a finite mean of (sum_p |p_perp|^2 |phi_p|)^2 (1 + energy of shell 0). m >= max(M_F, m_min), finite channels, forward channel > 0. The fractions for P_inj > 0."
+    lean: PlasmaEchoes.Plasma.Stationary.partition_identity
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.4: the collisionless limit. As the partition identity, nu -> 0+, the conditions on the channels for small nu only, with bounded low-order energy (without the weight on shell 0) and P_inj bounded below by a positive constant. If one limit exists, so does the other."
+    lean: PlasmaEchoes.Plasma.Stationary.partition_limit_of_bounded
+    module: PlasmaEchoesChallenge
+    status: proved
+  - source: "Theorem 3.4: the collisionless limit, second hypothesis. As above, from P_inj > 0 for small nu and eps_(v,<=m) / P_inj -> 0 instead."
+    lean: PlasmaEchoes.Plasma.Stationary.partition_limit
+    module: PlasmaEchoesChallenge
+    status: proved
